@@ -118,8 +118,8 @@
   .chrome em { margin-left: 10px; font: 400 10px var(--mono); font-style: normal; color: var(--muted); letter-spacing: .04em;
     background: rgba(255,255,255,.05); border-radius: 6px; padding: 3px 10px; flex: 1; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .shot img { position: absolute; left: 0; right: 0; top: 30px; width: 100%; height: calc(100% - 30px); object-fit: cover; object-position: top center;
-    filter: grayscale(.85) brightness(.82); transition: filter .6s var(--ease), transform 1.2s var(--ease); }
-  .card:hover .shot img { filter: none; transform: scale(1.035); }
+    transition: transform 1.2s var(--ease); }
+  .card:hover .shot img { transform: scale(1.035); }
   .shot.space img { object-position: center; filter: brightness(.75); }
   .demo { position: absolute; right: 10px; bottom: 10px; z-index: 1; font: 500 9.5px var(--mono); letter-spacing: .16em; text-transform: uppercase;
     color: #fff; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.3); padding: 4px 9px; border-radius: 999px; }
