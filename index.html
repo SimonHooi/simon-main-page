@@ -174,6 +174,11 @@
     font: 600 10px var(--mono); color: #fff; letter-spacing: .02em; }
   .cred b { display: block; font: 500 14px/1.3 var(--display); color: #fff; }
   .cred span { font: 400 11px var(--mono); color: var(--muted); letter-spacing: .04em; }
+  .edu { margin-top: 28px; border-top: 1px solid var(--line); }
+  .edu-row { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 6px 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .edu-row b { font: 500 15px var(--display); color: #fff; }
+  .edu-row span { font-size: 14px; color: var(--ink-2); }
+  @media (max-width: 640px) { .edu-row { grid-template-columns: 1fr; } }
   .extras { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; font-size: 14px; }
   .extras b { font: 500 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-right: 10px; }
 
@@ -254,7 +259,7 @@
       <div class="stat"><b data-count="5">5</b><span>Live apps</span></div>
       <div class="stat"><b data-count="13" data-suffix="+">13+</b><span>Years in finance &amp; ops</span></div>
       <div class="stat"><b data-count="50" data-suffix="%">50%</b><span>Accounting headcount saved by automation</span></div>
-      <div class="stat"><b>CPA</b><span>SnowPro · PL-300 · Xero</span></div>
+      <div class="stat"><b>CPA</b><span>PL-300 · Snowflake · Xero</span></div>
     </div>
   </section>
 
@@ -406,13 +411,18 @@
       <div class="skill"><h4>Integration</h4><p>REST APIs, Postman, AWS API Gateway, Azure API Management, Xero API</p></div>
     </div>
     <div class="creds rv">
-      <div class="cred"><span class="seal">CPA</span><div><b>Certified Practising Accountant</b><span>CPA Australia</span></div></div>
-      <div class="cred"><span class="seal">SNOW</span><div><b>SnowPro Core</b><span>Snowflake</span></div></div>
-      <div class="cred"><span class="seal">PL300</span><div><b>Power BI Data Analyst</b><span>Microsoft</span></div></div>
+      <div class="cred"><span class="seal">CPA</span><div><b>Certified Practising Accountant</b><span>CPA Australia · 2026</span></div></div>
+      <div class="cred"><span class="seal">PL300</span><div><b>Power BI Data Analyst Associate</b><span>Microsoft · 2025</span></div></div>
+      <div class="cred"><span class="seal">SNOW</span><div><b>Snowflake Fundamentals</b><span>Snowflake · 2025</span></div></div>
+      <div class="cred"><span class="seal">API</span><div><b>Python API &amp; AI Development</b><span>Mimo · 2025</span></div></div>
       <div class="cred"><span class="seal">XERO</span><div><b>Advisory Certificate</b><span>Xero</span></div></div>
     </div>
+    <div class="edu rv">
+      <div class="edu-row"><b>CPA Program</b><span>CPA Australia · Accounting &amp; Finance: Ethics and Governance, Strategic Management Accounting</span></div>
+      <div class="edu-row"><b>BSc (Hons) Mathematics &amp; Economics</b><span>Universiti Malaysia Sabah · Thesis: Coefficient Inequalities for Analytic Functions</span></div>
+      <div class="edu-row"><b>Chung Ling High School, Penang</b><span>2006 · Student President, Scout President</span></div>
+    </div>
     <div class="extras rv">
-      <div><b>Education</b>BSc (Hons) Mathematics &amp; Economics, Universiti Malaysia Sabah</div>
       <div><b>Languages</b>English · Mandarin · Malay · Hokkien</div>
     </div>
   </section>
