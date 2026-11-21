@@ -186,6 +186,9 @@
   .moments { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
   .moment { grid-column: span 2; position: relative; margin: 0; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: #0a0a0a; }
   .moment.feature { grid-column: span 6; display: grid; grid-template-columns: 1.6fr 1fr; }
+  .moment.half { grid-column: span 3; display: flex; flex-direction: column; background: var(--panel); }
+  .moment.half img { aspect-ratio: 4 / 3; height: auto; }
+  .moment.half figcaption { border-top: 1px solid var(--line); flex: 1; }
   .moment.flip { grid-template-columns: 1fr 1.6fr; }
   .moment.flip img { order: 2; }
   .moment.flip figcaption { border-left: 0; border-right: 1px solid var(--line); }
@@ -213,7 +216,7 @@
   .contact h2 { font-size: clamp(34px, 5.4vw, 64px); max-width: 16ch; }
   .contact p { margin-top: 16px; max-width: 52ch; font-size: 16px; }
   .contact .actions { margin-top: 32px; }
-  footer { padding: 48px 0 56px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  footer { padding-top: 56px; padding-bottom: 56px; margin-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     font: 400 11px var(--mono); color: var(--muted); letter-spacing: .08em; }
 
   /* reveal on scroll */
@@ -467,12 +470,20 @@
           <p>Receiving my CPA designation at CPA Australia's recognition ceremony.</p>
         </figcaption>
       </figure>
-      <figure class="moment feature flip rv">
+      <figure class="moment half rv">
         <img src="img/moments/cdao-perth-2026.jpg" alt="Simon Hooi with two fellow attendees at CDAO Perth 2026" loading="lazy">
         <figcaption>
           <span class="date">2026 · CDAO Perth</span>
           <h3>Roundtable discussion at CDAO Perth</h3>
           <p>Joined a roundtable with data and analytics leaders at the Chief Data &amp; Analytics Officers conference in Perth.</p>
+        </figcaption>
+      </figure>
+      <figure class="moment half rv" style="--d:.08s">
+        <img src="img/moments/techweek-singapore.jpg" alt="Simon Hooi with a fellow attendee at Big Data &amp; AI World, Singapore Tech Week" loading="lazy" style="object-position: center 38%">
+        <figcaption>
+          <span class="date">Singapore · Tech Week</span>
+          <h3>Big Data &amp; AI World</h3>
+          <p>Exploring the latest in data platforms and AI at Singapore Tech Week, and meeting the people building them.</p>
         </figcaption>
       </figure>
     </div>
