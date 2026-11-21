@@ -121,6 +121,8 @@
     filter: grayscale(.85) brightness(.82); transition: filter .6s var(--ease), transform 1.2s var(--ease); }
   .card:hover .shot img { filter: none; transform: scale(1.035); }
   .shot.space img { object-position: center; filter: brightness(.75); }
+  .demo { position: absolute; right: 10px; bottom: 10px; z-index: 1; font: 500 9.5px var(--mono); letter-spacing: .16em; text-transform: uppercase;
+    color: #fff; background: rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.3); padding: 4px 9px; border-radius: 999px; }
   .lock { position: absolute; inset: 30px 0 0; z-index: 1; display: grid; place-items: center; }
   .lock span { font: 500 10px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.35);
     background: rgba(0,0,0,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 8px 14px; border-radius: 999px; }
@@ -293,7 +295,7 @@
     .card, .card.wide, .card.third { flex-direction: row; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--line);
       border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 16px 0; }
     .card .shot, .card.wide .shot { flex: none; width: 76px; min-height: 0; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 10px; }
-    .card .chrome, .card .lock, .card .chips, .card .meta { display: none; }
+    .card .chrome, .card .lock, .card .demo, .card .chips, .card .meta { display: none; }
     .card .shot img { top: 0; height: 100%; }
     .card .body, .card.wide .body { padding: 0; gap: 4px; }
     .card h3, .card.wide h3 { font-size: 18px; }
@@ -359,8 +361,8 @@
     <a class="mark" href="#top"><span class="orb" aria-hidden="true"></span>Simon Hooi</a>
     <nav class="links" aria-label="Sections">
       <a href="#experience">Experience</a>
-      <a href="#work">Projects</a>
       <a href="#skills">Skills</a>
+      <a href="#work">Projects</a>
       <a href="#moments">Moments</a>
       <a class="li" href="https://www.linkedin.com/in/simon-hooi-3b8964259/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
       <a class="cta" href="#contact">Contact</a>
@@ -460,62 +462,6 @@
     </div>
   </section>
 
-  <!-- PERSONAL PROJECTS -->
-  <section class="block wrap" id="work">
-    <div class="head rv">
-      <div><div class="kicker">Built on my own time</div><h2>Personal projects</h2></div>
-      <p>Each one is mine from idea to production: product, design, code, data and hosting. Click through to the live sites.</p>
-    </div>
-    <div class="work">
-      <a class="card wide rv" href="https://insurance.simonquin.com/">
-        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>insurance.simonquin.com</em></div><img src="img/work/insurance.jpg" alt="Ausurance home page" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span>01 · InsurTech</span><span class="status">Live</span></div>
-          <h3>Ausurance <span class="go">↗</span></h3>
-          <p>Every insurance policy an Australian household or business holds, in one place. Tracks renewals, flags gaps, compares the market at renewal, and has an AI assistant that answers policy questions.</p>
-          <div class="chips"><span>Node.js</span><span>SQLite</span><span>Claude API</span><span>Stripe</span></div>
-        </div>
-      </a>
-      <a class="card rv" href="https://bets.simonquin.com/">
-        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>bets.simonquin.com</em></div><img src="img/work/bets.jpg" alt="Oz Stats sign-in page" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span>02 · Data dashboards</span><span class="status private">Sign-in</span></div>
-          <h3>Oz Stats <span class="go">↗</span></h3>
-          <p>Three dashboards on one sign-in: 7,085 lottery draws, 17,053 AFL/VFL matches since 1897, and a Fantasy Premier League form guide.</p>
-          <div class="chips"><span>Node.js</span><span>Express</span><span>Data pipelines</span></div>
-        </div>
-      </a>
-      <a class="card rv" style="--d:.08s" href="https://pfin.simonquin.com/">
-        <div class="shot space"><div class="chrome"><i></i><i></i><i></i><em>pfin.simonquin.com</em></div><img src="img/work/pfin.jpg" alt="" loading="lazy"><div class="lock"><span>Private · 2-factor</span></div></div>
-        <div class="body">
-          <div class="meta"><span>03 · Personal finance</span><span class="status private">Private</span></div>
-          <h3>pfin <span class="go">↗</span></h3>
-          <p>Net worth and cash flow across Australia, Singapore and Malaysia: bank-statement readers, multi-currency, property and loans.</p>
-          <div class="chips"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>TOTP</span></div>
-        </div>
-      </a>
-      <a class="card rv" href="https://cyber.simonquin.com/">
-        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>cyber.simonquin.com</em></div><img src="img/work/cyber.jpg" alt="AIOS Cyber header check" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span>04 · Security</span><span class="status">Live</span></div>
-          <h3>AIOS Cyber <span class="go">↗</span></h3>
-          <p>Grades a website's security headers A+ to F and explains each fix. SSRF-hardened, rate-limited.</p>
-          <div class="chips"><span>Node.js</span><span>SQLite</span></div>
-        </div>
-      </a>
-      <a class="card rv" style="--d:.08s" href="https://pets.simonquin.com/">
-        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>pets.simonquin.com</em></div><img src="img/work/pets.jpg" alt="PawPerth home page" loading="lazy"></div>
-        <div class="body">
-          <div class="meta"><span>05 · Consumer</span><span class="status">Live</span></div>
-          <h3>PawPerth <span class="go">↗</span></h3>
-          <p>Dog-friendly Perth: parks, beaches, vets and stays, plus pet records and reminders.</p>
-          <div class="chips"><span>Python</span><span>Flask</span></div>
-        </div>
-      </a>
-    </div>
-    <div class="infra rv"><b>Self-hosted</b> all five on one AWS Lightsail server · Ubuntu · Caddy (auto-HTTPS) · systemd sandboxing · nightly backups</div>
-  </section>
-
   <!-- SKILLS -->
   <section class="block wrap" id="skills">
     <div class="head rv">
@@ -545,6 +491,62 @@
     <div class="extras rv">
       <div><b>Languages</b>English · Mandarin · Malay · Hokkien</div>
     </div>
+  </section>
+
+  <!-- PERSONAL PROJECTS -->
+  <section class="block wrap" id="work">
+    <div class="head rv">
+      <div><div class="kicker">Built on my own time</div><h2>Personal projects</h2></div>
+      <p>Each one is mine from idea to production: product, design, code, data and hosting. Click through to the live sites.</p>
+    </div>
+    <div class="work">
+      <a class="card wide rv" href="https://insurance.simonquin.com/">
+        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>insurance.simonquin.com</em></div><img src="img/work/insurance.jpg" alt="Ausurance home page" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>01 · InsurTech</span><span class="status">Live</span></div>
+          <h3>Ausurance <span class="go">↗</span></h3>
+          <p>Every insurance policy an Australian household or business holds, in one place. Tracks renewals, flags gaps, compares the market at renewal, and has an AI assistant that answers policy questions.</p>
+          <div class="chips"><span>Node.js</span><span>SQLite</span><span>Claude API</span><span>Stripe</span></div>
+        </div>
+      </a>
+      <a class="card rv" href="https://bets.simonquin.com/">
+        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>bets.simonquin.com</em></div><img src="img/work/bets.jpg" alt="Oz Stats Lotto Draw Atlas dashboard: number frequency charts across 707 Powerball draws" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>02 · Data dashboards</span><span class="status private">Sign-in</span></div>
+          <h3>Oz Stats <span class="go">↗</span></h3>
+          <p>Three dashboards on one sign-in: 7,085 lottery draws, 17,053 AFL/VFL matches since 1897, and a Fantasy Premier League form guide.</p>
+          <div class="chips"><span>Node.js</span><span>Express</span><span>Data pipelines</span></div>
+        </div>
+      </a>
+      <a class="card rv" style="--d:.08s" href="https://pfin.simonquin.com/">
+        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>pfin.simonquin.com</em></div><img src="img/work/pfin.jpg" alt="pfin overview dashboard: net worth, spending and savings rate, shown with demo data" loading="lazy"><span class="demo">Demo data</span></div>
+        <div class="body">
+          <div class="meta"><span>03 · Personal finance</span><span class="status private">Private</span></div>
+          <h3>pfin <span class="go">↗</span></h3>
+          <p>Net worth and cash flow across Australia, Singapore and Malaysia: bank-statement readers, multi-currency, property and loans.</p>
+          <div class="chips"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>TOTP</span></div>
+        </div>
+      </a>
+      <a class="card rv" href="https://cyber.simonquin.com/">
+        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>cyber.simonquin.com</em></div><img src="img/work/cyber.jpg" alt="AIOS Cyber header check" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>04 · Security</span><span class="status">Live</span></div>
+          <h3>AIOS Cyber <span class="go">↗</span></h3>
+          <p>Grades a website's security headers A+ to F and explains each fix. SSRF-hardened, rate-limited.</p>
+          <div class="chips"><span>Node.js</span><span>SQLite</span></div>
+        </div>
+      </a>
+      <a class="card rv" style="--d:.08s" href="https://pets.simonquin.com/">
+        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>pets.simonquin.com</em></div><img src="img/work/pets.jpg" alt="PawPerth home page" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>05 · Consumer</span><span class="status">Live</span></div>
+          <h3>PawPerth <span class="go">↗</span></h3>
+          <p>Dog-friendly Perth: parks, beaches, vets and stays, plus pet records and reminders.</p>
+          <div class="chips"><span>Python</span><span>Flask</span></div>
+        </div>
+      </a>
+    </div>
+    <div class="infra rv"><b>Self-hosted</b> all five on one AWS Lightsail server · Ubuntu · Caddy (auto-HTTPS) · systemd sandboxing · nightly backups</div>
   </section>
 
   <!-- MOMENTS -->
@@ -657,7 +659,7 @@
   const so = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
   }), { rootMargin: "-45% 0px -50% 0px" });
-  ["experience", "work", "skills", "moments", "contact"].forEach((id) => so.observe(document.getElementById(id)));
+  ["experience", "skills", "work", "moments", "contact"].forEach((id) => so.observe(document.getElementById(id)));
 
   // rotating word in the headline
   const words = [...document.querySelectorAll(".rotator span")];
