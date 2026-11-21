@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simon Hooi · Finance × Data × AI</title>
+<meta name="description" content="Simon Hooi: CPA-qualified finance and data professional in Perth who designs, builds and ships data products and web apps.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --panel: rgba(12,12,12,.66);
+    --line: rgba(255,255,255,.08);
+    --line-2: rgba(255,255,255,.16);
+    --ink: #f2f2f2;
+    --ink-2: #c4c4c4;
+    --muted: #7c7c7c;
+    --soft: rgba(255,255,255,.06);
+    --ease: cubic-bezier(.2,.8,.2,1);
+    --display: "Space Grotesk", "Inter", -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { background: var(--bg); color: var(--ink-2); font: 400 15px/1.7 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(255,255,255,.25); }
+  a { color: inherit; }
+
+  /* backdrop: NASA photo + instrument grid */
+  .scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .scene i { position: absolute; inset: -6%; background: url(img/earthset.jpg) center 100% / auto 135% no-repeat;
+    opacity: .4; filter: saturate(.9); translate: 0 var(--py, 0px); animation: drift 90s ease-in-out infinite alternate, sceneIn 3s var(--ease) both; }
+  .scene::after { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(140% 100% at 60% 0%, transparent 35%, rgba(0,0,0,.55) 100%),
+                linear-gradient(180deg, rgba(0,0,0,.05) 0%, transparent 20%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.85) 100%); }
+  .scene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; opacity: var(--sd, 0); }
+  @keyframes drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-2.5%,1.5%,0) scale(1.06); } }
+  @keyframes sceneIn { from { scale: 1.14; } to { scale: 1; } }
+  body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 56px 56px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%); }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
+
+  /* ── TOP BAR ── */
+  .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .bar.scrolled { background: rgba(0,0,0,.6); backdrop-filter: blur(18px) saturate(0); -webkit-backdrop-filter: blur(18px) saturate(0); border-bottom-color: var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 15px var(--display); color: #fff; letter-spacing: .01em; white-space: nowrap; }
+  .mark .orb { width: 22px; height: 22px; border-radius: 50%; position: relative; flex: none;
+    background: radial-gradient(circle at 35% 30%, #fff, #8a8a8a 45%, #1a1a1a 75%); box-shadow: 0 0 16px rgba(255,255,255,.25); }
+  .mark .orb::after { content: ""; position: absolute; inset: -4px -7px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; transform: rotate(-22deg); clip-path: inset(0 0 45% 0); }
+  .links { display: flex; align-items: center; gap: 4px; }
+  .links a { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; }
+  .links a:hover, .links a.on { color: #fff; background: var(--soft); }
+  .links a.cta { color: #000; background: #fff; margin-left: 8px; }
+  .links a.cta:hover { background: #d9d9d9; }
+
+  /* ── HERO ── */
+  .hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 120px; padding-bottom: 72px; }
+  .eyebrow { font: 500 11px var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-2); display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid var(--line-2); background: rgba(0,0,0,.35); padding: 7px 14px; border-radius: 999px; width: fit-content; }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.6); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
+  .hero h1 { font: 700 clamp(44px, 8.4vw, 104px)/.98 var(--display); color: #fff; letter-spacing: -.035em; margin: 28px 0 24px; max-width: 14ch; }
+  .hero h1 .dim { color: rgba(255,255,255,.38); }
+  .rotator { display: inline-grid; vertical-align: bottom; }
+  .rotator span { grid-area: 1 / 1; opacity: 0; transform: translateY(-.3em); filter: blur(6px); transition: opacity .35s ease, transform .35s ease, filter .35s ease; }
+  .rotator span.on { opacity: 1; transform: none; filter: none; transition: opacity .6s var(--ease) .3s, transform .6s var(--ease) .3s, filter .6s var(--ease) .3s; }
+  .lede { font-size: clamp(16px, 1.6vw, 19px); line-height: 1.65; color: var(--ink-2); max-width: 58ch; }
+  .lede b { color: #fff; font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 500 14px "Inter", sans-serif; text-decoration: none; padding: 13px 22px; border-radius: 999px;
+    border: 1px solid var(--line-2); color: #fff; background: rgba(0,0,0,.35); transition: background .2s, border-color .2s, transform .2s var(--ease); }
+  .btn:hover { border-color: rgba(255,255,255,.4); background: rgba(30,30,30,.6); transform: translateY(-1px); }
+  .btn.primary { background: #fff; color: #000; border-color: #fff; }
+  .btn.primary:hover { background: #dcdcdc; }
+  .btn .arr { transition: transform .2s var(--ease); }
+  .btn:hover .arr { transform: translateX(3px); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 72px; border-top: 1px solid var(--line); }
+  .stat { padding: 22px 20px 0 0; }
+  .stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+  .stat b { display: block; font: 600 clamp(28px, 3.4vw, 40px)/1 var(--display); color: #fff; letter-spacing: -.02em; }
+  .stat span { display: block; font: 400 11px var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-top: 10px; }
+
+  /* ── SECTIONS ── */
+  section.block { padding-top: 112px; }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 44px; flex-wrap: wrap; }
+  .kicker { font: 500 11px var(--mono); letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .kicker::before { content: "// "; color: var(--line-2); }
+  h2 { font: 600 clamp(30px, 4.4vw, 52px)/1.05 var(--display); color: #fff; letter-spacing: -.025em; }
+  .head p { max-width: 44ch; color: var(--muted); font-size: 15px; }
+
+  /* ── WORK ── */
+  .work { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .card { grid-column: span 3; position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit; overflow: hidden;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+    backdrop-filter: blur(18px) saturate(0); -webkit-backdrop-filter: blur(18px) saturate(0);
+    transition: border-color .3s, transform .4s var(--ease); }
+  .card.wide { grid-column: span 6; flex-direction: row; }
+  .card.third { grid-column: span 2; }
+  .card:hover, .card:focus-visible { border-color: rgba(255,255,255,.3); transform: translateY(-4px); outline: none; }
+  /* cursor spotlight */
+  .card::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.09), transparent 45%); }
+  .card:hover::before { opacity: 1; }
+  .shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: #0a0a0a; }
+  .card.wide .shot { flex: 1.35; aspect-ratio: auto; min-height: 380px; border-bottom: 0; border-right: 1px solid var(--line); }
+  .chrome { position: absolute; top: 0; left: 0; right: 0; z-index: 1; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px;
+    background: rgba(18,18,18,.92); border-bottom: 1px solid var(--line); }
+  .chrome i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a3a; }
+  .chrome em { margin-left: 10px; font: 400 10px var(--mono); font-style: normal; color: var(--muted); letter-spacing: .04em;
+    background: rgba(255,255,255,.05); border-radius: 6px; padding: 3px 10px; flex: 1; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shot img { position: absolute; left: 0; right: 0; top: 30px; width: 100%; height: calc(100% - 30px); object-fit: cover; object-position: top center;
+    filter: grayscale(.85) brightness(.82); transition: filter .6s var(--ease), transform 1.2s var(--ease); }
+  .card:hover .shot img { filter: none; transform: scale(1.035); }
+  .shot.space img { object-position: center; filter: brightness(.75); }
+  .lock { position: absolute; inset: 30px 0 0; z-index: 1; display: grid; place-items: center; }
+  .lock span { font: 500 10px var(--mono); letter-spacing: .2em; text-transform: uppercase; color: #fff; border: 1px solid rgba(255,255,255,.35);
+    background: rgba(0,0,0,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 8px 14px; border-radius: 999px; }
+  .body { position: relative; z-index: 3; padding: 24px 24px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .card.wide .body { flex: 1; padding: 36px; justify-content: center; }
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 500 10.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .status { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); }
+  .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px rgba(255,255,255,.8); }
+  .status.private::before { background: transparent; border: 1px solid #fff; box-shadow: none; }
+  .card h3 { font: 600 24px/1.15 var(--display); color: #fff; letter-spacing: -.015em; display: flex; align-items: center; gap: 10px; }
+  .card.wide h3 { font-size: 34px; }
+  .card h3 .go { font-size: .7em; color: var(--muted); transition: transform .3s var(--ease), color .3s; }
+  .card:hover h3 .go { transform: translate(3px, -3px); color: #fff; }
+  .card p { font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
+  .card.wide p { font-size: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .chips span { font: 400 10.5px var(--mono); color: var(--ink-2); letter-spacing: .04em; border: 1px solid var(--line-2); padding: 3px 10px; border-radius: 999px; }
+  .infra { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 18px 22px; border: 1px dashed var(--line-2); border-radius: 14px;
+    font: 400 12px var(--mono); color: var(--muted); letter-spacing: .04em; }
+  .infra b { color: #fff; font-weight: 500; }
+
+  /* ── EXPERIENCE ── */
+  .timeline { position: relative; }
+  .role { display: grid; grid-template-columns: 220px 1fr; gap: 40px; padding: 36px 0; border-top: 1px solid var(--line); }
+  .when { font: 500 12px var(--mono); color: var(--muted); letter-spacing: .08em; }
+  .when b { display: block; font: 600 20px var(--display); color: #fff; letter-spacing: -.01em; margin-bottom: 6px; }
+  .role h3 { font: 600 22px/1.25 var(--display); color: #fff; letter-spacing: -.01em; }
+  .role .org { font: 400 12px var(--mono); color: var(--muted); letter-spacing: .06em; margin: 6px 0 16px; }
+  .role ul { list-style: none; display: grid; gap: 8px; }
+  .role li { padding-left: 22px; position: relative; font-size: 14.5px; }
+  .role li::before { content: "→"; position: absolute; left: 0; color: var(--muted); font-size: 12px; top: .2em; }
+  .role li b { color: #fff; font-weight: 500; }
+  .more { margin-top: 10px; }
+  .more summary { cursor: pointer; list-style: none; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 6px 0; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: "+ "; }
+  .more[open] summary::before { content: "− "; }
+  .more summary:hover { color: #fff; }
+  .more ul { margin-top: 8px; }
+
+  /* ── SKILLS ── */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .skill { background: rgba(6,6,6,.85); padding: 24px; transition: background .25s; }
+  .skill:hover { background: rgba(22,22,22,.9); }
+  .skill h4 { font: 500 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #fff; margin-bottom: 12px; }
+  .skill p { font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+  .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
+  .cred { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+    backdrop-filter: blur(18px) saturate(0); -webkit-backdrop-filter: blur(18px) saturate(0); }
+  .cred .seal { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2);
+    font: 600 10px var(--mono); color: #fff; letter-spacing: .02em; }
+  .cred b { display: block; font: 500 14px/1.3 var(--display); color: #fff; }
+  .cred span { font: 400 11px var(--mono); color: var(--muted); letter-spacing: .04em; }
+  .extras { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 28px; font-size: 14px; }
+  .extras b { font: 500 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-right: 10px; }
+
+  /* ── CONTACT ── */
+  .contact { margin: 128px 0 0; padding: 64px 48px; border: 1px solid var(--line-2); border-radius: 20px; position: relative; overflow: hidden;
+    background: radial-gradient(120% 140% at 100% 0%, rgba(255,255,255,.08), transparent 55%), rgba(6,6,6,.8);
+    backdrop-filter: blur(18px) saturate(0); -webkit-backdrop-filter: blur(18px) saturate(0); }
+  .contact h2 { font-size: clamp(34px, 5.4vw, 64px); max-width: 16ch; }
+  .contact p { margin-top: 16px; max-width: 52ch; font-size: 16px; }
+  .contact .actions { margin-top: 32px; }
+  footer { padding: 48px 0 56px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    font: 400 11px var(--mono); color: var(--muted); letter-spacing: .08em; }
+
+  /* reveal on scroll */
+  .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
+  .rv.in { opacity: 1; transform: none; }
+  .hero .rv { transition-duration: 1.1s; }
+
+  @media (max-width: 900px) {
+    .card, .card.third { grid-column: span 6; }
+    .card.wide { flex-direction: column; }
+    .card.wide .shot { min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
+    .card.wide .body { padding: 24px; }
+    .card.wide h3 { font-size: 26px; }
+    .role { grid-template-columns: 1fr; gap: 12px; }
+    .skills { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 16px; }
+    .links a:not(.cta) { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 22px; }
+    .skills { grid-template-columns: 1fr; }
+    .contact { padding: 40px 22px; }
+    section.block { padding-top: 88px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scene i, .pulse { animation: none; }
+    .rv { opacity: 1; transform: none; transition: none; }
+    .card, .shot img { transition: none; }
+  }
+  @media print {
+    .scene, body::after, .bar, .shot, .contact .actions { display: none; }
+    body { background: #fff; color: #000; }
+    .rv { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><i></i></div>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><span class="orb" aria-hidden="true"></span>Simon Hooi</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="eyebrow rv"><span class="pulse" aria-hidden="true"></span>Perth, WA · Available now</div>
+    <h1 class="rv" style="--d:.08s">Finance, <span class="dim">built as</span> <span class="rotator" aria-label="software."><span class="on">software.</span><span>data.</span><span>products.</span></span></h1>
+    <p class="lede rv" style="--d:.16s">I'm a <b>CPA-qualified finance professional</b> who writes the code too: Snowflake data platforms, Power BI and AI tools at work, and <b>five live apps of my own</b> that I designed, built and run end to end.</p>
+    <div class="actions rv" style="--d:.24s">
+      <a class="btn primary" href="#work">See my work <span class="arr">→</span></a>
+      <a class="btn" href="mailto:simonhooi.cs@gmail.com">simonhooi.cs@gmail.com</a>
+    </div>
+    <div class="stats rv" style="--d:.32s">
+      <div class="stat"><b data-count="5">5</b><span>Live apps</span></div>
+      <div class="stat"><b data-count="13" data-suffix="+">13+</b><span>Years in finance &amp; ops</span></div>
+      <div class="stat"><b data-count="50" data-suffix="%">50%</b><span>Accounting headcount saved by automation</span></div>
+      <div class="stat"><b>CPA</b><span>SnowPro · PL-300 · Xero</span></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="block wrap" id="work">
+    <div class="head rv">
+      <div><div class="kicker">Selected work</div><h2>Things I've built</h2></div>
+      <p>Each one is mine from idea to production: product, design, code, data and hosting. Click through to the live sites.</p>
+    </div>
+    <div class="work">
+      <a class="card wide rv" href="https://insurance.simonquin.com/">
+        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>insurance.simonquin.com</em></div><img src="img/work/insurance.jpg" alt="Ausurance home page" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>01 · InsurTech</span><span class="status">Live</span></div>
+          <h3>Ausurance <span class="go">↗</span></h3>
+          <p>Every insurance policy an Australian household or business holds, in one place. Tracks renewals, flags gaps, compares the market at renewal, and has an AI assistant that answers policy questions.</p>
+          <div class="chips"><span>Node.js</span><span>SQLite</span><span>Claude API</span><span>Stripe</span></div>
+        </div>
+      </a>
+      <a class="card rv" href="https://bets.simonquin.com/">
+        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>bets.simonquin.com</em></div><img src="img/work/bets.jpg" alt="Oz Stats sign-in page" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>02 · Data dashboards</span><span class="status private">Sign-in</span></div>
+          <h3>Oz Stats <span class="go">↗</span></h3>
+          <p>Three dashboards on one sign-in: 7,085 lottery draws, 17,053 AFL/VFL matches since 1897, and a Fantasy Premier League form guide.</p>
+          <div class="chips"><span>Node.js</span><span>Express</span><span>Data pipelines</span></div>
+        </div>
+      </a>
+      <a class="card rv" style="--d:.08s" href="https://pfin.simonquin.com/">
+        <div class="shot space"><div class="chrome"><i></i><i></i><i></i><em>pfin.simonquin.com</em></div><img src="img/work/pfin.jpg" alt="" loading="lazy"><div class="lock"><span>Private · 2-factor</span></div></div>
+        <div class="body">
+          <div class="meta"><span>03 · Personal finance</span><span class="status private">Private</span></div>
+          <h3>pfin <span class="go">↗</span></h3>
+          <p>Net worth and cash flow across Australia, Singapore and Malaysia: bank-statement readers, multi-currency, property and loans.</p>
+          <div class="chips"><span>Python</span><span>FastAPI</span><span>SQLite</span><span>TOTP</span></div>
+        </div>
+      </a>
+      <a class="card third rv" href="https://cyber.simonquin.com/">
+        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>cyber.simonquin.com</em></div><img src="img/work/cyber.jpg" alt="AIOS Cyber header check" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>04 · Security</span><span class="status">Live</span></div>
+          <h3>AIOS Cyber <span class="go">↗</span></h3>
+          <p>Grades a website's security headers A+ to F and explains each fix. SSRF-hardened, rate-limited.</p>
+          <div class="chips"><span>Node.js</span><span>SQLite</span></div>
+        </div>
+      </a>
+      <a class="card third rv" style="--d:.08s" href="https://pets.simonquin.com/">
+        <div class="shot"><div class="chrome"><i></i><i></i><i></i><em>pets.simonquin.com</em></div><img src="img/work/pets.jpg" alt="PawPerth home page" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span>05 · Consumer</span><span class="status">Live</span></div>
+          <h3>PawPerth <span class="go">↗</span></h3>
+          <p>Dog-friendly Perth: parks, beaches, vets and stays, plus pet records and reminders.</p>
+          <div class="chips"><span>Python</span><span>Flask</span></div>
+        </div>
+      </a>
+      <div class="card third rv" style="--d:.16s">
+        <div class="body" style="justify-content:center">
+          <div class="meta"><span>At work · Knight Health</span></div>
+          <h3>Internal AI app</h3>
+          <p>An LLM-powered web app that gives the whole company access to data insights and automation, on a Snowflake platform I set up.</p>
+          <div class="chips"><span>Python</span><span>Claude</span><span>Snowflake</span><span>Power BI</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="infra rv"><b>Self-hosted</b> all five on one AWS Lightsail server · Ubuntu · Caddy (auto-HTTPS) · systemd sandboxing · nightly backups</div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="block wrap" id="experience">
+    <div class="head rv">
+      <div><div class="kicker">Experience</div><h2>Where I've worked</h2></div>
+      <p>Finance roles where I kept reaching for data and code to make the work faster and the numbers clearer.</p>
+    </div>
+    <div class="timeline">
+      <div class="role rv">
+        <div class="when"><b>2023 — Now</b>Perth, WA</div>
+        <div>
+          <h3>Financial Analyst</h3>
+          <div class="org">Knight Health Pty Ltd</div>
+          <ul>
+            <li>Built the company's <b>data function</b> from scratch, with Power BI dashboards giving operational and financial insight across the organisation.</li>
+            <li>Set up the <b>Snowflake</b> data platform: structured and semi-structured architecture, with data integrated from multiple systems through APIs.</li>
+            <li>Developed an internal <b>LLM web app</b> (Python + Claude) giving company-wide access to data insights and automation tools.</li>
+            <li>Built invoice automation in Python that <b>halved accounting headcount</b>, and ran Accounts Receivable with Power Automate.</li>
+          </ul>
+          <details class="more"><summary>More</summary>
+            <ul>
+              <li>Financial models for new locations, acquisitions and partnerships: breakeven, pricing strategy and profitability.</li>
+              <li>Invoice financing facilities, audit and month-end reconciliations.</li>
+              <li>Annual budget, forecasts and variance analysis across departments.</li>
+              <li>Contributed to R&amp;D Tax Incentive claims.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <div class="role rv">
+        <div class="when"><b>2017 — 2023</b>Malaysia</div>
+        <div>
+          <h3>Finance Manager</h3>
+          <div class="org">CMYK Summit Pty Ltd</div>
+          <ul>
+            <li>Led the rollout of <b>HubSpot CRM and Xero</b>, improving operational efficiency and financial tracking.</li>
+            <li>Owned cost structures, profit margins and budgets, plus P&amp;L forecasting and cash-flow management.</li>
+            <li>Managed suppliers, investors, lenders, auditors and company secretaries.</li>
+          </ul>
+          <details class="more"><summary>More</summary>
+            <ul>
+              <li>Malaysian statutory obligations: EPF, corporate tax filings and annual financial reporting.</li>
+              <li>Ran HR: employment contracts, payroll and remuneration structures.</li>
+              <li>Data analysis in Excel (Power Query, Power Pivot) and credit control.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+      <div class="role rv">
+        <div class="when"><b>2013 — 2017</b>Singapore</div>
+        <div>
+          <h3>Global Project Architect → Transactional Specialist</h3>
+          <div class="org">Microsoft</div>
+          <ul>
+            <li>Designed and documented secure, scalable process solutions under Microsoft's data-privacy and security standards.</li>
+            <li>Ran project timelines and resources with cross-regional operations, internal audit and global stakeholders.</li>
+            <li>Selected for an <b>international assignment</b> to train and mentor staff at a new operations centre in the Philippines.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="block wrap" id="skills">
+    <div class="head rv">
+      <div><div class="kicker">Toolkit</div><h2>Skills &amp; credentials</h2></div>
+      <p>The stack I use day to day, across finance, data and engineering.</p>
+    </div>
+    <div class="skills rv">
+      <div class="skill"><h4>Data platform</h4><p>Snowflake, Fivetran, Census, Power BI, Power Query, Power Pivot</p></div>
+      <div class="skill"><h4>Cloud</h4><p>AWS (Lightsail, EB, RDS, S3, EC2, Lambda, EventBridge, IAM) · Azure (App Service, SQL DB, API Mgmt)</p></div>
+      <div class="skill"><h4>Engineering</h4><p>Python, SQL, JavaScript / Node.js, HTML, CSS · FastAPI, Flask, Express</p></div>
+      <div class="skill"><h4>AI &amp; automation</h4><p>Claude API, LLM app development, Power Automate, Power Apps</p></div>
+      <div class="skill"><h4>Finance systems</h4><p>Xero, Salesforce, HubSpot, Employment Hero, Deputy</p></div>
+      <div class="skill"><h4>Integration</h4><p>REST APIs, Postman, AWS API Gateway, Azure API Management, Xero API</p></div>
+    </div>
+    <div class="creds rv">
+      <div class="cred"><span class="seal">CPA</span><div><b>Certified Practising Accountant</b><span>CPA Australia</span></div></div>
+      <div class="cred"><span class="seal">SNOW</span><div><b>SnowPro Core</b><span>Snowflake</span></div></div>
+      <div class="cred"><span class="seal">PL300</span><div><b>Power BI Data Analyst</b><span>Microsoft</span></div></div>
+      <div class="cred"><span class="seal">XERO</span><div><b>Advisory Certificate</b><span>Xero</span></div></div>
+    </div>
+    <div class="extras rv">
+      <div><b>Education</b>BSc (Hons) Mathematics &amp; Economics, Universiti Malaysia Sabah</div>
+      <div><b>Languages</b>English · Mandarin · Malay · Hokkien</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="wrap" id="contact">
+    <div class="contact rv">
+      <div class="kicker">Contact</div>
+      <h2>Let's build the next one together.</h2>
+      <p>Open to finance, data and analytics-engineering roles in Perth or remote, and to projects where finance meets software.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:simonhooi.cs@gmail.com">Email me <span class="arr">→</span></a>
+        <a class="btn" href="tel:+61480218240">0480 218 240</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <span>© <span id="yr">2026</span> Simon Hooi · Perth, Western Australia</span>
+    <span>Backdrop: Earth setting over the Moon · Artemis II · NASA</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // top bar + backdrop depth on scroll
+  const bar = document.getElementById("bar"), scene = document.querySelector(".scene");
+  const onScroll = () => {
+    const y = scrollY;
+    bar.classList.toggle("scrolled", y > 20);
+    if (!reduce) { scene.style.setProperty("--py", `${-Math.min(y, 1400) * .05}px`); }
+    scene.style.setProperty("--sd", Math.min(y / 1100, 1) * .5);
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+
+  // highlight current section in the bar
+  const links = [...document.querySelectorAll(".links a")];
+  const so = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  ["work", "experience", "skills", "contact"].forEach((id) => so.observe(document.getElementById(id)));
+
+  // rotating word in the headline
+  const words = [...document.querySelectorAll(".rotator span")];
+  if (!reduce && words.length > 1) {
+    let i = 0;
+    setInterval(() => { words[i].classList.remove("on"); i = (i + 1) % words.length; words[i].classList.add("on"); }, 2600);
+  }
+
+  // count-up stats
+  if (!reduce) document.querySelectorAll("[data-count]").forEach((el) => {
+    const end = +el.dataset.count, suf = el.dataset.suffix || "";
+    const run = () => { const t0 = performance.now(); const tick = (t) => { const k = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { run(); o.disconnect(); } }).observe(el);
+  });
+
+  // cursor spotlight on project cards
+  document.querySelectorAll(".card").forEach((c) => c.addEventListener("pointermove", (e) => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`);
+  }));
+})();
+</script>
+</body>
+</html>
