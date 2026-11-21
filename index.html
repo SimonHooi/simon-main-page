@@ -57,6 +57,8 @@
   .links { display: flex; align-items: center; gap: 4px; }
   .links a { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; }
   .links a:hover, .links a.on { color: #fff; background: var(--soft); }
+  .links a.li { display: inline-flex; padding: 8px 10px; }
+  footer a { color: var(--ink-2); text-decoration: none; } footer a:hover { color: #fff; }
   .links a.cta { color: #000; background: #fff; margin-left: 8px; }
   .links a.cta:hover { background: #d9d9d9; }
 
@@ -201,7 +203,7 @@
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
-    .links a:not(.cta) { display: none; }
+    .links a:not(.cta):not(.li) { display: none; }
     .stats { grid-template-columns: 1fr 1fr; }
     .stat:nth-child(3) { padding-left: 0; border-left: 0; }
     .stat:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 22px; }
@@ -231,6 +233,7 @@
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
+      <a class="li" href="https://www.linkedin.com/in/simon-hooi-3b8964259/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
       <a class="cta" href="#contact">Contact</a>
     </nav>
   </div>
@@ -244,6 +247,7 @@
     <p class="lede rv" style="--d:.16s">I'm a <b>CPA-qualified finance professional</b> who writes the code too: Snowflake data platforms, Power BI and AI tools at work, and <b>five live apps of my own</b> that I designed, built and run end to end.</p>
     <div class="actions rv" style="--d:.24s">
       <a class="btn primary" href="#work">See my work <span class="arr">→</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/simon-hooi-3b8964259/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
       <a class="btn" href="mailto:simonhooi.cs@gmail.com">simonhooi.cs@gmail.com</a>
     </div>
     <div class="stats rv" style="--d:.32s">
@@ -414,13 +418,14 @@
       <p>Open to finance, data and analytics-engineering roles in Perth or remote, and to projects where finance meets software.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:simonhooi.cs@gmail.com">Email me <span class="arr">→</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/simon-hooi-3b8964259/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
         <a class="btn" href="tel:+61480218240">0480 218 240</a>
       </div>
     </div>
   </section>
 
   <footer class="wrap">
-    <span>© <span id="yr">2026</span> Simon Hooi · Perth, Western Australia</span>
+    <span>© <span id="yr">2026</span> Simon Hooi · Perth, Western Australia · <a href="https://www.linkedin.com/in/simon-hooi-3b8964259/" target="_blank" rel="noopener">LinkedIn</a></span>
     <span>Backdrop: Earth setting over the Moon · Artemis II · NASA</span>
   </footer>
 </main>
