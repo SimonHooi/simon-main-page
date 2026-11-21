@@ -153,6 +153,11 @@
   .role li { padding-left: 22px; position: relative; font-size: 14.5px; }
   .role li::before { content: "→"; position: absolute; left: 0; color: var(--muted); font-size: 12px; top: .2em; }
   .role li b { color: #fff; font-weight: 500; }
+  .role-photo { margin: 4px 0 0; max-width: 640px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+  .role-photo img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 55%;
+    filter: grayscale(.6) brightness(.9); transition: filter .6s var(--ease); }
+  .role-photo:hover img { filter: none; }
+  .role-photo figcaption { padding: 12px 16px; font: 400 11.5px var(--mono); color: var(--muted); letter-spacing: .04em; border-top: 1px solid var(--line); }
   .more { margin-top: 10px; }
   .more summary { cursor: pointer; list-style: none; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 6px 0; }
   .more summary::-webkit-details-marker { display: none; }
@@ -367,6 +372,10 @@
         <div>
           <h3>Analytics and AI Lead</h3>
           <div class="org">SEER Financial Group</div>
+          <figure class="role-photo">
+            <img src="img/moments/seer-team.jpg" alt="Simon Hooi with a microphone, speaking with colleagues at SEER Financial Group" loading="lazy">
+            <figcaption>Mic in hand with the team at SEER Financial Group, Perth.</figcaption>
+          </figure>
         </div>
       </div>
       <div class="role rv">
