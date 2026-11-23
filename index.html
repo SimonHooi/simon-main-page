@@ -34,19 +34,6 @@
   ::selection { background: rgba(255,255,255,.25); }
   a { color: inherit; }
 
-  /* backdrop: NASA photo + instrument grid */
-  .scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .scene i { position: absolute; inset: -6%; background: url(img/earthset.jpg) center 100% / auto 135% no-repeat;
-    opacity: .4; filter: saturate(.9); translate: 0 var(--py, 0px); animation: drift 90s ease-in-out infinite alternate, sceneIn 3s var(--ease) both; }
-  .scene::after { content: ""; position: absolute; inset: 0;
-    background: radial-gradient(140% 100% at 60% 0%, transparent 35%, rgba(0,0,0,.55) 100%),
-                linear-gradient(180deg, rgba(0,0,0,.05) 0%, transparent 20%, rgba(0,0,0,.55) 50%, rgba(0,0,0,.85) 100%); }
-  .scene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; opacity: var(--sd, 0); }
-  @keyframes drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-2.5%,1.5%,0) scale(1.06); } }
-  @keyframes sceneIn { from { scale: 1.14; } to { scale: 1; } }
-  body::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
-    background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-    background-size: 56px 56px; -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%); mask-image: linear-gradient(180deg, #000, transparent 70%); }
 
   .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; position: relative; z-index: 1; }
 
@@ -264,7 +251,7 @@
     section.block { padding-top: 88px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .scene i, .pulse { animation: none; }
+    .pulse { animation: none; }
     .rv { opacity: 1; transform: none; transition: none; }
     .card, .shot img { transition: none; }
   }
@@ -273,7 +260,6 @@
   @media (max-width: 640px) {
     body { font-size: 15px; }
     /* no moving backdrop, no grid, no reveal animations */
-    .scene, body::after { display: none; }
     .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
     .card::before { display: none; }
     .card:hover, .card:focus-visible { transform: none; }
@@ -360,14 +346,13 @@
   }
 
   @media print {
-    .scene, body::after, .bar, .shot, .contact .actions { display: none; }
+    .bar, .shot, .contact .actions { display: none; }
     body { background: #fff; color: #000; }
     .rv { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
-<div class="scene" aria-hidden="true"><i></i></div>
 
 <header class="bar" id="bar">
   <div class="wrap">
@@ -659,7 +644,6 @@
 
   <footer class="wrap">
     <span>© <span id="yr">2026</span> Simon Hooi · Perth, Western Australia · <a href="https://www.linkedin.com/in/simon-hooi-3b8964259/" target="_blank" rel="noopener">LinkedIn</a></span>
-    <span>Backdrop: Earth setting over the Moon · Artemis II · NASA</span>
   </footer>
 </main>
 
@@ -668,13 +652,11 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.getElementById("yr").textContent = new Date().getFullYear();
 
-  // top bar + backdrop depth on scroll
-  const bar = document.getElementById("bar"), scene = document.querySelector(".scene");
+  // top bar background once scrolled
+  const bar = document.getElementById("bar");
   const onScroll = () => {
     const y = scrollY;
     bar.classList.toggle("scrolled", y > 20);
-    if (!reduce) { scene.style.setProperty("--py", `${-Math.min(y, 1400) * .05}px`); }
-    scene.style.setProperty("--sd", Math.min(y / 1100, 1) * .5);
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
