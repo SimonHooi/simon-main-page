@@ -6,6 +6,10 @@
 <title>Simon Hooi · Finance × Data × AI</title>
 <meta name="description" content="Simon Hooi: CPA-qualified finance and data professional in Perth who designs, builds and ships data products and web apps.">
 <meta name="theme-color" content="#000000">
+<link rel="icon" href="/icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Simon Hooi">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -51,9 +55,8 @@
   .bar.scrolled { background: rgba(0,0,0,.6); backdrop-filter: blur(18px) saturate(0); -webkit-backdrop-filter: blur(18px) saturate(0); border-bottom-color: var(--line); }
   .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
   .mark { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 15px var(--display); color: #fff; letter-spacing: .01em; white-space: nowrap; }
-  .mark .orb { width: 22px; height: 22px; border-radius: 50%; position: relative; flex: none;
-    background: radial-gradient(circle at 35% 30%, #fff, #8a8a8a 45%, #1a1a1a 75%); box-shadow: 0 0 16px rgba(255,255,255,.25); }
-  .mark .orb::after { content: ""; position: absolute; inset: -4px -7px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%; transform: rotate(-22deg); clip-path: inset(0 0 45% 0); }
+  .mark img { width: 28px; height: 28px; border-radius: 7px; flex: none; box-shadow: 0 0 0 1px var(--line-2); transition: transform .5s var(--ease); }
+  .mark:hover img { transform: rotate(-8deg) scale(1.06); }
   .links { display: flex; align-items: center; gap: 4px; }
   .links a { font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); text-decoration: none; padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; }
   .links a:hover, .links a.on { color: #fff; background: var(--soft); }
@@ -68,7 +71,31 @@
     border: 1px solid var(--line-2); background: rgba(0,0,0,.35); padding: 7px 14px; border-radius: 999px; width: fit-content; }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.6); animation: pulse 2.2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
-  .hero h1 { font: 700 clamp(44px, 8.4vw, 104px)/.98 var(--display); color: #fff; letter-spacing: -.035em; margin: 28px 0 24px; max-width: 14ch; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .85fr); gap: 56px; align-items: end; }
+  .hero h1 { font: 700 clamp(44px, 7vw, 92px)/.98 var(--display); color: #fff; letter-spacing: -.035em; margin: 28px 0 24px; max-width: 14ch; }
+
+  /* live status board: pings each app from the visitor's browser */
+  .board { border: 1px solid var(--line-2); border-radius: 16px; background: rgba(8,8,8,.62); overflow: hidden;
+    backdrop-filter: blur(18px) saturate(0); -webkit-backdrop-filter: blur(18px) saturate(0); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .board-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .board-head img { width: 22px; height: 22px; border-radius: 6px; }
+  .board-head b { font: 500 12px var(--mono); color: #fff; letter-spacing: .04em; }
+  .board-head em { margin-left: auto; font: 500 10px var(--mono); font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 8px; }
+  .board ul { list-style: none; }
+  .board li + li { border-top: 1px solid var(--line); }
+  .board a { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 12px; padding: 13px 16px; text-decoration: none; transition: background .2s; }
+  .board a:hover { background: var(--soft); }
+  .board a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  .board .dot { width: 8px; height: 8px; border-radius: 50%; background: #444; transition: background .4s, box-shadow .4s; }
+  .board li.up .dot { background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.7); }
+  .board li.down .dot { background: transparent; border: 1px solid var(--muted); }
+  .board a b { display: block; font: 600 15px var(--display); color: #fff; letter-spacing: -.005em; }
+  .board a span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .board .ms { font: 400 11px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6ch; text-align: right; }
+  .board li.up .ms { color: var(--ink-2); }
+  .board-foot { padding: 11px 16px; border-top: 1px solid var(--line); font: 400 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 1000px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } .board { max-width: 560px; } }
   .hero h1 .dim { color: rgba(255,255,255,.38); }
   .rotator { display: inline-grid; vertical-align: bottom; }
   .rotator span { grid-area: 1 / 1; opacity: 0; transform: translateY(-.3em); filter: blur(6px); transition: opacity .35s ease, transform .35s ease, filter .35s ease; }
@@ -260,6 +287,7 @@
     .hero { min-height: 0; padding-top: 96px; padding-bottom: 8px; }
     .eyebrow { font-size: 10px; letter-spacing: .14em; padding: 6px 12px; }
     .hero h1 { font-size: 40px; margin: 20px 0 16px; }
+    .board { display: none; }
     .rotator span:not(:first-child) { display: none; }
     .rotator span { opacity: 1 !important; transform: none !important; filter: none !important; }
     .lede { font-size: 16px; }
@@ -343,7 +371,7 @@
 
 <header class="bar" id="bar">
   <div class="wrap">
-    <a class="mark" href="#top"><span class="orb" aria-hidden="true"></span>Simon Hooi</a>
+    <a class="mark" href="#top"><img src="icons/logo.svg" alt="">Simon Hooi</a>
     <nav class="links" aria-label="Sections">
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
@@ -358,6 +386,8 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero wrap">
+    <div class="hero-grid">
+    <div class="hero-main">
     <div class="eyebrow rv"><span class="pulse" aria-hidden="true"></span>Perth, WA · Analytics &amp; AI Lead at SEER</div>
     <h1 class="rv" style="--d:.08s">Finance, <span class="dim">built as</span> <span class="rotator" aria-label="software."><span class="on">software.</span><span>data.</span><span>products.</span></span></h1>
     <p class="lede rv" style="--d:.16s">I'm a <b>CPA-qualified finance professional</b> who writes the code too. I lead <b>analytics and AI at SEER Financial Group</b>, founded CMYK Summit, and run <b>five live apps of my own</b> that I designed, built and ship end to end.</p>
@@ -365,6 +395,19 @@
       <a class="btn primary" href="#work">See my projects <span class="arr">→</span></a>
       <a class="btn" href="https://www.linkedin.com/in/simon-hooi-3b8964259/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
       <a class="btn" href="mailto:simonhooi.cs@gmail.com">simonhooi.cs@gmail.com</a>
+    </div>
+    </div>
+    <aside class="board rv" style="--d:.3s" aria-label="My live apps">
+      <div class="board-head"><img src="icons/logo.svg" alt=""><b>simonquin.com</b><em><span class="pulse" aria-hidden="true"></span>Live</em></div>
+      <ul>
+        <li><a href="https://insurance.simonquin.com/" data-ping="https://insurance.simonquin.com/"><i class="dot"></i><div><b>Ausurance</b><span>Household &amp; business insurance</span></div><em class="ms">…</em></a></li>
+        <li><a href="https://bets.simonquin.com/" data-ping="https://bets.simonquin.com/healthz"><i class="dot"></i><div><b>Oz Stats</b><span>Lotto, AFL &amp; FPL dashboards</span></div><em class="ms">…</em></a></li>
+        <li><a href="https://pfin.simonquin.com/" data-ping="https://pfin.simonquin.com/static/icons/pfin.svg"><i class="dot"></i><div><b>pfin</b><span>Net worth across AU · SG · MY</span></div><em class="ms">…</em></a></li>
+        <li><a href="https://cyber.simonquin.com/" data-ping="https://cyber.simonquin.com/"><i class="dot"></i><div><b>AIOS Cyber</b><span>Website security grader</span></div><em class="ms">…</em></a></li>
+        <li><a href="https://pets.simonquin.com/" data-ping="https://pets.simonquin.com/"><i class="dot"></i><div><b>PawPerth</b><span>Dog-friendly Perth</span></div><em class="ms">…</em></a></li>
+      </ul>
+      <div class="board-foot">Response time, measured from your browser</div>
+    </aside>
     </div>
     <div class="stats rv" style="--d:.32s">
       <div class="stat"><b data-count="5">5</b><span>Live apps</span></div>
@@ -659,6 +702,20 @@
     const run = () => { const t0 = performance.now(); const tick = (t) => { const k = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { run(); o.disconnect(); } }).observe(el);
   });
+
+  // live status board: time a tiny request to each app (no-cors: we only learn that it answered, and how fast)
+  const ping = async (a) => {
+    const li = a.parentElement, ms = a.querySelector(".ms"), t0 = performance.now();
+    try {
+      await fetch(a.dataset.ping, { mode: "no-cors", cache: "no-store", signal: AbortSignal.timeout(8000) });
+      li.className = "up"; ms.textContent = Math.max(1, Math.round(performance.now() - t0)) + " ms";
+    } catch { li.className = "down"; ms.textContent = "offline"; }
+  };
+  const board = document.querySelector(".board");
+  if (board && getComputedStyle(board).display !== "none") {
+    const all = () => board.querySelectorAll("[data-ping]").forEach(ping);
+    all(); setInterval(() => { if (!document.hidden) all(); }, 20000);
+  }
 
   // cursor spotlight on project cards
   document.querySelectorAll(".card").forEach((c) => c.addEventListener("pointermove", (e) => {
