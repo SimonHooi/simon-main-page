@@ -78,26 +78,7 @@
   @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
   .hero h1 { font: 700 clamp(44px, 7vw, 92px)/.98 var(--display); color: #fff; letter-spacing: -.035em; margin: 28px 0 24px; max-width: 20ch; }
 
-  /* global map: dotted land, my moves drawn as lines, Perth pulsing as "now" */
-  .hero-grid .hero h1, .hero-grid h1 { font-size: clamp(44px, 5.6vw, 78px); }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 48px; align-items: center; }
-  @media (max-width: 1000px) { .hero-grid { grid-template-columns: 1fr; gap: 32px; } .map { max-width: 520px; } }
-  .map { margin: 0; }
-  .map svg { display: block; width: 100%; height: auto; overflow: visible; }
-  .map .land { stroke: rgba(255,255,255,.34); stroke-width: 3.6; stroke-linecap: round; fill: none; }
-  .map .arc { fill: none; stroke: #fff; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .85;
-    filter: drop-shadow(0 0 4px rgba(255,255,255,.6)); animation: draw 1.1s var(--ease) forwards; animation-delay: calc(var(--i) * .6s + .9s); }
-  .map .pin { opacity: 0; animation: pop .5s var(--ease) forwards; animation-delay: calc(var(--i) * .6s + .7s); }
-  .map .pin circle { fill: #fff; filter: drop-shadow(0 0 6px rgba(255,255,255,.8)); }
-  .map .pin .ring { fill: none; stroke: #fff; stroke-width: 1.2; transform-box: fill-box; transform-origin: center; animation: ping 2.2s ease-out infinite 4s; opacity: 0; }
-  .map .pin text { font: 500 13px var(--mono); fill: var(--ink-2); letter-spacing: .04em; }
-  .map .pin.now text { fill: #fff; }
-  .map figcaption { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line);
-    font: 400 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes pop { to { opacity: 1; } }
   @keyframes ping { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(4); } }
-  @media (prefers-reduced-motion: reduce) { .map .arc, .map .pin { animation: none; opacity: 1; stroke-dashoffset: 0; } .map .pin .ring { display: none; } }
 
   .hero h1 .dim { color: rgba(255,255,255,.38); }
   .rotator { display: inline-grid; vertical-align: bottom; }
@@ -396,8 +377,6 @@
     .rotator span:not(:first-child) { display: none; }
     .rotator span { opacity: 1 !important; transform: none !important; filter: none !important; }
     .lede { font-size: 16px; }
-    .map { margin-top: 28px; }
-    .map .pin text { font-size: 15px; }
     .actions { margin-top: 24px; gap: 10px; }
     .actions .btn { flex: 1 1 auto; justify-content: center; }
     .stats { margin-top: 36px; }
@@ -468,7 +447,7 @@
   }
 
   @media print {
-    .bar, .shot, #sky, .tl-fill, .map, .exp-map { display: none; }
+    .bar, .shot, #sky, .tl-fill, .exp-map { display: none; }
     .split .w { opacity: 1; transform: none; filter: none; }
     body { background: #fff; color: #000; }
     .rv { opacity: 1; transform: none; }
@@ -495,7 +474,6 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero wrap">
-    <div class="hero-grid">
     <div class="hero-main">
     <div class="eyebrow rv"><span class="pulse" aria-hidden="true"></span>Perth, WA · Chief Data &amp; AI Officer at SEER</div>
     <h1 class="rv" style="--d:.08s">Simon Hooi.<br><span class="dim">Finance meets</span> <span class="rotator" aria-label="data."><span class="on">data.</span><span>AI.</span><span>analytics.</span></span></h1>
@@ -505,23 +483,6 @@
       <a class="btn" href="/simon-hooi-cv.pdf" download>Download CV <span class="arr">↓</span></a>
       <a class="btn" href="https://www.linkedin.com/in/simon-hooi-3b8964259/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
     </div>
-    </div>
-    <figure class="map rv" style="--d:.3s" aria-label="Map of where I have lived and worked: Penang and Sabah in Malaysia, Singapore, the Philippines, and Perth">
-      <svg viewBox="0 0 504 420" role="img">
-        <path class="land" d="M0 0h0M9 0h0M18 0h0M27 0h0M36 0h0M45 0h0M54 0h0M63 0h0M72 0h0M81 0h0M90 0h0M99 0h0M108 0h0M117 0h0M126 0h0M135 0h0M144 0h0M153 0h0M162 0h0M171 0h0M180 0h0M189 0h0M198 0h0M207 0h0M216 0h0M225 0h0M234 0h0M243 0h0M0 9h0M9 9h0M18 9h0M27 9h0M36 9h0M45 9h0M54 9h0M63 9h0M72 9h0M81 9h0M90 9h0M99 9h0M108 9h0M117 9h0M126 9h0M135 9h0M144 9h0M153 9h0M162 9h0M171 9h0M180 9h0M189 9h0M198 9h0M207 9h0M216 9h0M225 9h0M234 9h0M243 9h0M261 9h0M0 18h0M9 18h0M18 18h0M27 18h0M36 18h0M45 18h0M54 18h0M63 18h0M72 18h0M81 18h0M90 18h0M99 18h0M108 18h0M117 18h0M126 18h0M135 18h0M144 18h0M153 18h0M162 18h0M171 18h0M180 18h0M189 18h0M198 18h0M207 18h0M216 18h0M225 18h0M0 27h0M9 27h0M18 27h0M27 27h0M36 27h0M45 27h0M54 27h0M90 27h0M99 27h0M108 27h0M117 27h0M126 27h0M135 27h0M144 27h0M153 27h0M162 27h0M171 27h0M189 27h0M198 27h0M0 36h0M9 36h0M18 36h0M27 36h0M36 36h0M45 36h0M90 36h0M99 36h0M108 36h0M117 36h0M126 36h0M135 36h0M144 36h0M153 36h0M162 36h0M0 45h0M9 45h0M18 45h0M27 45h0M36 45h0M99 45h0M108 45h0M117 45h0M126 45h0M135 45h0M144 45h0M153 45h0M162 45h0M189 45h0M0 54h0M9 54h0M18 54h0M99 54h0M108 54h0M117 54h0M126 54h0M135 54h0M144 54h0M153 54h0M162 54h0M171 54h0M261 54h0M0 63h0M9 63h0M126 63h0M135 63h0M144 63h0M153 63h0M162 63h0M171 63h0M180 63h0M252 63h0M261 63h0M0 72h0M9 72h0M126 72h0M135 72h0M144 72h0M153 72h0M162 72h0M171 72h0M180 72h0M261 72h0M270 72h0M0 81h0M9 81h0M126 81h0M144 81h0M153 81h0M162 81h0M171 81h0M180 81h0M279 81h0M0 90h0M9 90h0M126 90h0M153 90h0M162 90h0M171 90h0M180 90h0M279 90h0M0 99h0M126 99h0M162 99h0M243 99h0M270 99h0M18 108h0M126 108h0M270 108h0M279 108h0M288 108h0M18 117h0M135 117h0M234 117h0M279 117h0M108 126h0M117 126h0M135 126h0M144 126h0M225 126h0M234 126h0M243 126h0M117 135h0M126 135h0M144 135h0M216 135h0M225 135h0M234 135h0M126 144h0M135 144h0M153 144h0M207 144h0M216 144h0M225 144h0M234 144h0M135 153h0M144 153h0M189 153h0M198 153h0M207 153h0M216 153h0M225 153h0M234 153h0M261 153h0M270 153h0M135 162h0M144 162h0M153 162h0M189 162h0M198 162h0M207 162h0M216 162h0M225 162h0M234 162h0M252 162h0M261 162h0M324 162h0M333 162h0M144 171h0M153 171h0M162 171h0M198 171h0M207 171h0M216 171h0M225 171h0M252 171h0M261 171h0M333 171h0M351 171h0M360 171h0M369 171h0M153 180h0M162 180h0M252 180h0M261 180h0M342 180h0M351 180h0M360 180h0M369 180h0M378 180h0M387 180h0M396 180h0M450 180h0M162 189h0M252 189h0M360 189h0M369 189h0M378 189h0M387 189h0M396 189h0M405 189h0M423 189h0M432 189h0M441 189h0M171 198h0M180 198h0M189 198h0M198 198h0M207 198h0M369 198h0M378 198h0M387 198h0M396 198h0M405 198h0M414 198h0M216 207h0M243 207h0M252 207h0M288 207h0M378 207h0M387 207h0M414 207h0M252 216h0M279 216h0M423 216h0M432 216h0M387 225h0M315 234h0M324 234h0M333 234h0M342 234h0M351 234h0M387 234h0M288 243h0M297 243h0M315 243h0M324 243h0M333 243h0M342 243h0M387 243h0M279 252h0M288 252h0M297 252h0M306 252h0M315 252h0M324 252h0M333 252h0M342 252h0M351 252h0M387 252h0M396 252h0M270 261h0M279 261h0M288 261h0M297 261h0M306 261h0M315 261h0M324 261h0M333 261h0M342 261h0M351 261h0M360 261h0M369 261h0M378 261h0M387 261h0M396 261h0M405 261h0M270 270h0M279 270h0M288 270h0M297 270h0M306 270h0M315 270h0M324 270h0M333 270h0M342 270h0M351 270h0M360 270h0M369 270h0M378 270h0M387 270h0M396 270h0M405 270h0M243 279h0M252 279h0M261 279h0M270 279h0M279 279h0M288 279h0M297 279h0M306 279h0M315 279h0M324 279h0M333 279h0M342 279h0M351 279h0M360 279h0M369 279h0M378 279h0M387 279h0M396 279h0M405 279h0M414 279h0M423 279h0M225 288h0M234 288h0M243 288h0M252 288h0M261 288h0M270 288h0M279 288h0M288 288h0M297 288h0M306 288h0M315 288h0M324 288h0M333 288h0M342 288h0M351 288h0M360 288h0M369 288h0M378 288h0M387 288h0M396 288h0M405 288h0M414 288h0M423 288h0M216 297h0M225 297h0M234 297h0M243 297h0M252 297h0M261 297h0M270 297h0M279 297h0M288 297h0M297 297h0M306 297h0M315 297h0M324 297h0M333 297h0M342 297h0M351 297h0M360 297h0M369 297h0M378 297h0M387 297h0M396 297h0M405 297h0M414 297h0M423 297h0M432 297h0M216 306h0M225 306h0M234 306h0M243 306h0M252 306h0M261 306h0M270 306h0M279 306h0M288 306h0M297 306h0M306 306h0M315 306h0M324 306h0M333 306h0M342 306h0M351 306h0M360 306h0M369 306h0M378 306h0M387 306h0M396 306h0M405 306h0M414 306h0M423 306h0M432 306h0M441 306h0M216 315h0M225 315h0M234 315h0M243 315h0M252 315h0M261 315h0M270 315h0M279 315h0M288 315h0M297 315h0M306 315h0M315 315h0M324 315h0M333 315h0M342 315h0M351 315h0M360 315h0M369 315h0M378 315h0M387 315h0M396 315h0M405 315h0M414 315h0M423 315h0M432 315h0M441 315h0M450 315h0M225 324h0M234 324h0M243 324h0M252 324h0M261 324h0M270 324h0M279 324h0M288 324h0M297 324h0M306 324h0M315 324h0M324 324h0M333 324h0M342 324h0M351 324h0M360 324h0M369 324h0M378 324h0M387 324h0M396 324h0M405 324h0M414 324h0M423 324h0M432 324h0M441 324h0M450 324h0M225 333h0M234 333h0M243 333h0M252 333h0M261 333h0M270 333h0M279 333h0M288 333h0M297 333h0M306 333h0M315 333h0M324 333h0M333 333h0M342 333h0M351 333h0M360 333h0M369 333h0M378 333h0M387 333h0M396 333h0M405 333h0M414 333h0M423 333h0M432 333h0M441 333h0M450 333h0M225 342h0M234 342h0M243 342h0M252 342h0M261 342h0M270 342h0M279 342h0M288 342h0M297 342h0M306 342h0M315 342h0M324 342h0M333 342h0M342 342h0M351 342h0M360 342h0M369 342h0M378 342h0M387 342h0M396 342h0M405 342h0M414 342h0M423 342h0M432 342h0M441 342h0M450 342h0M234 351h0M243 351h0M252 351h0M261 351h0M270 351h0M279 351h0M342 351h0M351 351h0M360 351h0M369 351h0M378 351h0M387 351h0M396 351h0M405 351h0M414 351h0M423 351h0M432 351h0M441 351h0M225 360h0M234 360h0M243 360h0M351 360h0M360 360h0M369 360h0M378 360h0M387 360h0M396 360h0M405 360h0M414 360h0M423 360h0M432 360h0M369 369h0M378 369h0M387 369h0M396 369h0M405 369h0M414 369h0M423 369h0M432 369h0M378 378h0M387 378h0M396 378h0M405 378h0M414 378h0M423 378h0M405 387h0M414 387h0M405 405h0M414 405h0M414 414h0"/>
-        <path class="arc" style="--i:0" pathLength="1" d="M134 124Q182 143 228 120"/>
-        <path class="arc" style="--i:1" pathLength="1" d="M228 120Q185 118 155 148"/>
-        <path class="arc" style="--i:2" pathLength="1" d="M155 148Q189 85 258 68"/>
-        <path class="arc" style="--i:3" pathLength="1" d="M258 68Q184 69 134 124"/>
-        <path class="arc" style="--i:4" pathLength="1" d="M134 124Q131 256 227 348"/>
-        <g class="pin" data-place="penang" style="--i:0"><title>Penang: School · CMYK Summit (2017 — now)</title><circle cx="134" cy="124" r="4"/><text x="122" y="128" text-anchor="end">Penang</text></g>
-        <g class="pin" data-place="sabah" style="--i:1"><title>Sabah: Universiti Malaysia Sabah</title><circle cx="228" cy="120" r="4"/><text x="240" y="136" text-anchor="start">Sabah</text></g>
-        <g class="pin" data-place="singapore" style="--i:2"><title>Singapore: Microsoft, Transactional Specialist to Global Project Architect (2013 — 2017)</title><circle cx="155" cy="148" r="4"/><text x="143" y="162" text-anchor="end">Singapore</text></g>
-        <g class="pin" data-place="philippines" style="--i:3"><title>Philippines: Microsoft assignment</title><circle cx="258" cy="68" r="4"/><text x="270" y="72" text-anchor="start">Philippines</text></g>
-        <g class="pin now" data-place="perth" style="--i:4"><title>Perth: Knight Health · SEER, Chief Data &amp; AI Officer (2023 — now)</title><circle class="ring" cx="227" cy="348" r="6"/><circle cx="227" cy="348" r="4"/><text x="241" y="353" text-anchor="start">Perth</text></g>
-      </svg>
-      <figcaption><span>Penang → Sabah → Singapore → Philippines → Perth</span><span>2006 — now</span></figcaption>
-    </figure>
     </div>
     <div class="stats rv" style="--d:.32s">
       <div class="stat"><b data-count="13" data-suffix="+">13+</b><span>Years in finance &amp; ops</span></div>
@@ -608,7 +569,19 @@
       </div>
     </div>
     <aside class="exp-map" aria-hidden="true">
-      <div class="mm"></div>
+      <div class="mm"><svg viewBox="70 150 320 270">
+        <path class="land" d="M0 0h0M9 0h0M18 0h0M27 0h0M36 0h0M45 0h0M54 0h0M63 0h0M72 0h0M81 0h0M90 0h0M99 0h0M108 0h0M117 0h0M126 0h0M135 0h0M144 0h0M153 0h0M162 0h0M171 0h0M180 0h0M189 0h0M198 0h0M207 0h0M216 0h0M225 0h0M234 0h0M243 0h0M0 9h0M9 9h0M18 9h0M27 9h0M36 9h0M45 9h0M54 9h0M63 9h0M72 9h0M81 9h0M90 9h0M99 9h0M108 9h0M117 9h0M126 9h0M135 9h0M144 9h0M153 9h0M162 9h0M171 9h0M180 9h0M189 9h0M198 9h0M207 9h0M216 9h0M225 9h0M234 9h0M243 9h0M261 9h0M0 18h0M9 18h0M18 18h0M27 18h0M36 18h0M45 18h0M54 18h0M63 18h0M72 18h0M81 18h0M90 18h0M99 18h0M108 18h0M117 18h0M126 18h0M135 18h0M144 18h0M153 18h0M162 18h0M171 18h0M180 18h0M189 18h0M198 18h0M207 18h0M216 18h0M225 18h0M0 27h0M9 27h0M18 27h0M27 27h0M36 27h0M45 27h0M54 27h0M90 27h0M99 27h0M108 27h0M117 27h0M126 27h0M135 27h0M144 27h0M153 27h0M162 27h0M171 27h0M189 27h0M198 27h0M0 36h0M9 36h0M18 36h0M27 36h0M36 36h0M45 36h0M90 36h0M99 36h0M108 36h0M117 36h0M126 36h0M135 36h0M144 36h0M153 36h0M162 36h0M0 45h0M9 45h0M18 45h0M27 45h0M36 45h0M99 45h0M108 45h0M117 45h0M126 45h0M135 45h0M144 45h0M153 45h0M162 45h0M189 45h0M0 54h0M9 54h0M18 54h0M99 54h0M108 54h0M117 54h0M126 54h0M135 54h0M144 54h0M153 54h0M162 54h0M171 54h0M261 54h0M0 63h0M9 63h0M126 63h0M135 63h0M144 63h0M153 63h0M162 63h0M171 63h0M180 63h0M252 63h0M261 63h0M0 72h0M9 72h0M126 72h0M135 72h0M144 72h0M153 72h0M162 72h0M171 72h0M180 72h0M261 72h0M270 72h0M0 81h0M9 81h0M126 81h0M144 81h0M153 81h0M162 81h0M171 81h0M180 81h0M279 81h0M0 90h0M9 90h0M126 90h0M153 90h0M162 90h0M171 90h0M180 90h0M279 90h0M0 99h0M126 99h0M162 99h0M243 99h0M270 99h0M18 108h0M126 108h0M270 108h0M279 108h0M288 108h0M18 117h0M135 117h0M234 117h0M279 117h0M108 126h0M117 126h0M135 126h0M144 126h0M225 126h0M234 126h0M243 126h0M117 135h0M126 135h0M144 135h0M216 135h0M225 135h0M234 135h0M126 144h0M135 144h0M153 144h0M207 144h0M216 144h0M225 144h0M234 144h0M135 153h0M144 153h0M189 153h0M198 153h0M207 153h0M216 153h0M225 153h0M234 153h0M261 153h0M270 153h0M135 162h0M144 162h0M153 162h0M189 162h0M198 162h0M207 162h0M216 162h0M225 162h0M234 162h0M252 162h0M261 162h0M324 162h0M333 162h0M144 171h0M153 171h0M162 171h0M198 171h0M207 171h0M216 171h0M225 171h0M252 171h0M261 171h0M333 171h0M351 171h0M360 171h0M369 171h0M153 180h0M162 180h0M252 180h0M261 180h0M342 180h0M351 180h0M360 180h0M369 180h0M378 180h0M387 180h0M396 180h0M450 180h0M162 189h0M252 189h0M360 189h0M369 189h0M378 189h0M387 189h0M396 189h0M405 189h0M423 189h0M432 189h0M441 189h0M171 198h0M180 198h0M189 198h0M198 198h0M207 198h0M369 198h0M378 198h0M387 198h0M396 198h0M405 198h0M414 198h0M216 207h0M243 207h0M252 207h0M288 207h0M378 207h0M387 207h0M414 207h0M252 216h0M279 216h0M423 216h0M432 216h0M387 225h0M315 234h0M324 234h0M333 234h0M342 234h0M351 234h0M387 234h0M288 243h0M297 243h0M315 243h0M324 243h0M333 243h0M342 243h0M387 243h0M279 252h0M288 252h0M297 252h0M306 252h0M315 252h0M324 252h0M333 252h0M342 252h0M351 252h0M387 252h0M396 252h0M270 261h0M279 261h0M288 261h0M297 261h0M306 261h0M315 261h0M324 261h0M333 261h0M342 261h0M351 261h0M360 261h0M369 261h0M378 261h0M387 261h0M396 261h0M405 261h0M270 270h0M279 270h0M288 270h0M297 270h0M306 270h0M315 270h0M324 270h0M333 270h0M342 270h0M351 270h0M360 270h0M369 270h0M378 270h0M387 270h0M396 270h0M405 270h0M243 279h0M252 279h0M261 279h0M270 279h0M279 279h0M288 279h0M297 279h0M306 279h0M315 279h0M324 279h0M333 279h0M342 279h0M351 279h0M360 279h0M369 279h0M378 279h0M387 279h0M396 279h0M405 279h0M414 279h0M423 279h0M225 288h0M234 288h0M243 288h0M252 288h0M261 288h0M270 288h0M279 288h0M288 288h0M297 288h0M306 288h0M315 288h0M324 288h0M333 288h0M342 288h0M351 288h0M360 288h0M369 288h0M378 288h0M387 288h0M396 288h0M405 288h0M414 288h0M423 288h0M216 297h0M225 297h0M234 297h0M243 297h0M252 297h0M261 297h0M270 297h0M279 297h0M288 297h0M297 297h0M306 297h0M315 297h0M324 297h0M333 297h0M342 297h0M351 297h0M360 297h0M369 297h0M378 297h0M387 297h0M396 297h0M405 297h0M414 297h0M423 297h0M432 297h0M216 306h0M225 306h0M234 306h0M243 306h0M252 306h0M261 306h0M270 306h0M279 306h0M288 306h0M297 306h0M306 306h0M315 306h0M324 306h0M333 306h0M342 306h0M351 306h0M360 306h0M369 306h0M378 306h0M387 306h0M396 306h0M405 306h0M414 306h0M423 306h0M432 306h0M441 306h0M216 315h0M225 315h0M234 315h0M243 315h0M252 315h0M261 315h0M270 315h0M279 315h0M288 315h0M297 315h0M306 315h0M315 315h0M324 315h0M333 315h0M342 315h0M351 315h0M360 315h0M369 315h0M378 315h0M387 315h0M396 315h0M405 315h0M414 315h0M423 315h0M432 315h0M441 315h0M450 315h0M225 324h0M234 324h0M243 324h0M252 324h0M261 324h0M270 324h0M279 324h0M288 324h0M297 324h0M306 324h0M315 324h0M324 324h0M333 324h0M342 324h0M351 324h0M360 324h0M369 324h0M378 324h0M387 324h0M396 324h0M405 324h0M414 324h0M423 324h0M432 324h0M441 324h0M450 324h0M225 333h0M234 333h0M243 333h0M252 333h0M261 333h0M270 333h0M279 333h0M288 333h0M297 333h0M306 333h0M315 333h0M324 333h0M333 333h0M342 333h0M351 333h0M360 333h0M369 333h0M378 333h0M387 333h0M396 333h0M405 333h0M414 333h0M423 333h0M432 333h0M441 333h0M450 333h0M225 342h0M234 342h0M243 342h0M252 342h0M261 342h0M270 342h0M279 342h0M288 342h0M297 342h0M306 342h0M315 342h0M324 342h0M333 342h0M342 342h0M351 342h0M360 342h0M369 342h0M378 342h0M387 342h0M396 342h0M405 342h0M414 342h0M423 342h0M432 342h0M441 342h0M450 342h0M234 351h0M243 351h0M252 351h0M261 351h0M270 351h0M279 351h0M342 351h0M351 351h0M360 351h0M369 351h0M378 351h0M387 351h0M396 351h0M405 351h0M414 351h0M423 351h0M432 351h0M441 351h0M225 360h0M234 360h0M243 360h0M351 360h0M360 360h0M369 360h0M378 360h0M387 360h0M396 360h0M405 360h0M414 360h0M423 360h0M432 360h0M369 369h0M378 369h0M387 369h0M396 369h0M405 369h0M414 369h0M423 369h0M432 369h0M378 378h0M387 378h0M396 378h0M405 378h0M414 378h0M423 378h0M405 387h0M414 387h0M405 405h0M414 405h0M414 414h0"/>
+        <path class="arc" style="--i:0" pathLength="1" d="M134 124Q182 143 228 120"/>
+        <path class="arc" style="--i:1" pathLength="1" d="M228 120Q185 118 155 148"/>
+        <path class="arc" style="--i:2" pathLength="1" d="M155 148Q189 85 258 68"/>
+        <path class="arc" style="--i:3" pathLength="1" d="M258 68Q184 69 134 124"/>
+        <path class="arc" style="--i:4" pathLength="1" d="M134 124Q131 256 227 348"/>
+        <g class="pin" data-place="penang" style="--i:0"><title>Penang: School · CMYK Summit (2017 — now)</title><circle cx="134" cy="124" r="4"/><text x="122" y="128" text-anchor="end">Penang</text></g>
+        <g class="pin" data-place="sabah" style="--i:1"><title>Sabah: Universiti Malaysia Sabah</title><circle cx="228" cy="120" r="4"/><text x="240" y="136" text-anchor="start">Sabah</text></g>
+        <g class="pin" data-place="singapore" style="--i:2"><title>Singapore: Microsoft, Transactional Specialist to Global Project Architect (2013 — 2017)</title><circle cx="155" cy="148" r="4"/><text x="143" y="162" text-anchor="end">Singapore</text></g>
+        <g class="pin" data-place="philippines" style="--i:3"><title>Philippines: Microsoft assignment</title><circle cx="258" cy="68" r="4"/><text x="270" y="72" text-anchor="start">Philippines</text></g>
+        <g class="pin now" data-place="perth" style="--i:4"><title>Perth: Knight Health · SEER, Chief Data &amp; AI Officer (2023 — now)</title><circle class="ring" cx="227" cy="348" r="6"/><circle cx="227" cy="348" r="4"/><text x="241" y="353" text-anchor="start">Perth</text></g>
+      </svg></div>
       <div class="mm-cap"><b>Singapore · Philippines</b><span>Microsoft · 2013 — 2017</span></div>
     </aside>
     </div>
@@ -822,8 +795,7 @@
   // the map beside Experience: a copy of the hero map that lights up the place of the job in the middle of the screen
   const aside = document.querySelector(".exp-map");
   if (getComputedStyle(aside).display !== "none") {
-    const svg = document.querySelector(".hero .map svg").cloneNode(true), NS = "http://www.w3.org/2000/svg";
-    aside.querySelector(".mm").append(svg);
+    const svg = aside.querySelector("svg"), NS = "http://www.w3.org/2000/svg";
     const pins = [...svg.querySelectorAll(".pin")];
     pins.forEach((p) => {
       p.classList.remove("now"); p.querySelector("title")?.remove();
