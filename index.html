@@ -58,31 +58,8 @@
     border: 1px solid var(--line-2); background: rgba(0,0,0,.35); padding: 7px 14px; border-radius: 999px; width: fit-content; }
   .pulse { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.6); animation: pulse 2.2s infinite; }
   @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(255,255,255,0); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .85fr); gap: 56px; align-items: end; }
-  .hero h1 { font: 700 clamp(44px, 7vw, 92px)/.98 var(--display); color: #fff; letter-spacing: -.035em; margin: 28px 0 24px; max-width: 14ch; }
+  .hero h1 { font: 700 clamp(44px, 7vw, 92px)/.98 var(--display); color: #fff; letter-spacing: -.035em; margin: 28px 0 24px; max-width: 20ch; }
 
-  /* live status board: pings each app from the visitor's browser */
-  .board { border: 1px solid var(--line-2); border-radius: 16px; background: rgba(8,8,8,.62); overflow: hidden;
-    backdrop-filter: blur(18px) saturate(0); -webkit-backdrop-filter: blur(18px) saturate(0); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
-  .board-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-  .board-head img { width: 22px; height: 22px; border-radius: 6px; }
-  .board-head b { font: 500 12px var(--mono); color: #fff; letter-spacing: .04em; }
-  .board-head em { margin-left: auto; font: 500 10px var(--mono); font-style: normal; letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
-    display: inline-flex; align-items: center; gap: 8px; }
-  .board ul { list-style: none; }
-  .board li + li { border-top: 1px solid var(--line); }
-  .board a { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 12px; padding: 13px 16px; text-decoration: none; transition: background .2s; }
-  .board a:hover { background: var(--soft); }
-  .board a:hover b { text-decoration: underline; text-underline-offset: 3px; }
-  .board .dot { width: 8px; height: 8px; border-radius: 50%; background: #444; transition: background .4s, box-shadow .4s; }
-  .board li.up .dot { background: #fff; box-shadow: 0 0 10px rgba(255,255,255,.7); }
-  .board li.down .dot { background: transparent; border: 1px solid var(--muted); }
-  .board a b { display: block; font: 600 15px var(--display); color: #fff; letter-spacing: -.005em; }
-  .board a span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-  .board .ms { font: 400 11px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; min-width: 6ch; text-align: right; }
-  .board li.up .ms { color: var(--ink-2); }
-  .board-foot { padding: 11px 16px; border-top: 1px solid var(--line); font: 400 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  @media (max-width: 1000px) { .hero-grid { grid-template-columns: 1fr; gap: 40px; } .board { max-width: 560px; } }
   .hero h1 .dim { color: rgba(255,255,255,.38); }
   .rotator { display: inline-grid; vertical-align: bottom; }
   .rotator span { grid-area: 1 / 1; opacity: 0; transform: translateY(-.3em); filter: blur(6px); transition: opacity .35s ease, transform .35s ease, filter .35s ease; }
@@ -226,6 +203,27 @@
   footer.wrap { padding-top: 48px; padding-bottom: 56px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     font: 400 11px var(--mono); color: var(--muted); letter-spacing: .08em; }
 
+  /* ── MOVING BACKGROUND: slow star field behind everything ── */
+  #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  /* ── TEXT REVEAL: heading words rise in one after another ── */
+  .split .w { display: inline-block; opacity: 0; transform: translateY(.45em); filter: blur(8px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); transition-delay: calc(var(--i) * 70ms + var(--d, 0s)); }
+  .in .split .w, .split.in .w { opacity: 1; transform: none; filter: none; }
+
+  /* ── SCROLL TIMELINE: a line fills down Experience, lighting each job ── */
+  .timeline { padding-left: 34px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 1px; background: var(--line-2); }
+  .tl-fill { position: absolute; left: 6px; top: 0; width: 1px; height: 0; background: linear-gradient(to bottom, rgba(255,255,255,.2), #fff);
+    box-shadow: 0 0 12px rgba(255,255,255,.6); }
+  .tl-fill::after { content: ""; position: absolute; left: -3px; bottom: -3px; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 14px 3px rgba(255,255,255,.7); }
+  .role { position: relative; }
+  .role::before { content: ""; position: absolute; left: -34px; top: 42px; width: 13px; height: 13px; border-radius: 50%; background: var(--bg);
+    border: 1px solid var(--line-2); transition: background .5s, border-color .5s, box-shadow .5s; }
+  .role.lit::before { background: #fff; border-color: #fff; box-shadow: 0 0 0 5px rgba(255,255,255,.08), 0 0 18px rgba(255,255,255,.6); }
+  .role .when b, .role h3 { transition: color .5s; }
+  .role:not(.lit) .when b, .role:not(.lit) h3 { color: var(--muted); }
+
   /* reveal on scroll */
   .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
   .rv.in { opacity: 1; transform: none; }
@@ -253,6 +251,8 @@
   @media (prefers-reduced-motion: reduce) {
     .pulse { animation: none; }
     .rv { opacity: 1; transform: none; transition: none; }
+    .split .w { opacity: 1; transform: none; filter: none; transition: none; }
+    #sky { display: none; }
     .card, .shot img { transition: none; }
   }
 
@@ -261,6 +261,10 @@
     body { font-size: 15px; }
     /* no moving backdrop, no grid, no reveal animations */
     .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .split .w { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+    #sky { display: none; }
+    .timeline { padding-left: 24px; }
+    .role::before { left: -24px; top: 26px; width: 11px; height: 11px; }
     .card::before { display: none; }
     .card:hover, .card:focus-visible { transform: none; }
     .shot img, .moment img, .role-photo img { filter: none !important; transform: none !important; }
@@ -273,7 +277,6 @@
     .hero { min-height: 0; padding-top: 96px; padding-bottom: 8px; }
     .eyebrow { font-size: 10px; letter-spacing: .14em; padding: 6px 12px; }
     .hero h1 { font-size: 40px; margin: 20px 0 16px; }
-    .board { display: none; }
     .rotator span:not(:first-child) { display: none; }
     .rotator span { opacity: 1 !important; transform: none !important; filter: none !important; }
     .lede { font-size: 16px; }
@@ -346,13 +349,15 @@
   }
 
   @media print {
-    .bar, .shot, .contact .actions { display: none; }
+    .bar, .shot, .contact .actions, #sky, .tl-fill { display: none; }
+    .split .w { opacity: 1; transform: none; filter: none; }
     body { background: #fff; color: #000; }
     .rv { opacity: 1; transform: none; }
   }
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 
 <header class="bar" id="bar">
   <div class="wrap">
@@ -371,32 +376,17 @@
 <main id="top">
   <!-- HERO -->
   <section class="hero wrap">
-    <div class="hero-grid">
-    <div class="hero-main">
     <div class="eyebrow rv"><span class="pulse" aria-hidden="true"></span>Perth, WA · Analytics &amp; AI Lead at SEER</div>
-    <h1 class="rv" style="--d:.08s">Finance, <span class="dim">built as</span> <span class="rotator" aria-label="software."><span class="on">software.</span><span>data.</span><span>products.</span></span></h1>
-    <p class="lede rv" style="--d:.16s">I'm a <b>CPA-qualified finance professional</b> who writes the code too. I lead <b>analytics and AI at SEER Financial Group</b>, founded CMYK Summit, and run <b>five live apps of my own</b> that I designed, built and ship end to end.</p>
+    <h1 class="rv" style="--d:.08s">Simon Hooi.<br><span class="dim">Finance meets</span> <span class="rotator" aria-label="data."><span class="on">data.</span><span>AI.</span><span>analytics.</span></span></h1>
+    <p class="lede rv" style="--d:.16s">I'm a <b>CPA-qualified finance professional</b> with 13+ years across finance, operations and data. I lead <b>analytics and AI at SEER Financial Group</b>. Before that I built Knight Health's data function from scratch, founded CMYK Summit, and worked as a global project architect at Microsoft.</p>
     <div class="actions rv" style="--d:.24s">
-      <a class="btn primary" href="#work">See my projects <span class="arr">→</span></a>
+      <a class="btn primary" href="#experience">See my experience <span class="arr">→</span></a>
       <a class="btn" href="https://www.linkedin.com/in/simon-hooi-3b8964259/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
       <a class="btn" href="mailto:simonhooi.cs@gmail.com">simonhooi.cs@gmail.com</a>
     </div>
-    </div>
-    <aside class="board rv" style="--d:.3s" aria-label="My live apps">
-      <div class="board-head"><img src="icons/logo.svg" alt=""><b>simonhooi.com</b><em><span class="pulse" aria-hidden="true"></span>Live</em></div>
-      <ul>
-        <li><a href="https://insura.simonhooi.com/" data-ping="https://insura.simonhooi.com/"><i class="dot"></i><div><b>Insura</b><span>Insurance management</span></div><em class="ms">…</em></a></li>
-        <li><a href="https://bettingbro.simonhooi.com/" data-ping="https://bettingbro.simonhooi.com/healthz"><i class="dot"></i><div><b>Betting Bro</b><span>Lotto, AFL &amp; FPL dashboards</span></div><em class="ms">…</em></a></li>
-        <li><a href="https://financebro.simonhooi.com/" data-ping="https://financebro.simonhooi.com/static/icons/pfin.svg"><i class="dot"></i><div><b>Finance Bro</b><span>Finance and accounting</span></div><em class="ms">…</em></a></li>
-        <li><a href="https://cyberone.simonhooi.com/" data-ping="https://cyberone.simonhooi.com/"><i class="dot"></i><div><b>CyberOne</b><span>Website security grader</span></div><em class="ms">…</em></a></li>
-        <li><a href="https://petora.simonhooi.com/" data-ping="https://petora.simonhooi.com/"><i class="dot"></i><div><b>Petora</b><span>Pet management</span></div><em class="ms">…</em></a></li>
-      </ul>
-      <div class="board-foot">Response time, measured from your browser</div>
-    </aside>
-    </div>
     <div class="stats rv" style="--d:.32s">
-      <div class="stat"><b data-count="5">5</b><span>Live apps</span></div>
       <div class="stat"><b data-count="13" data-suffix="+">13+</b><span>Years in finance &amp; ops</span></div>
+      <div class="stat"><b data-count="3">3</b><span>Countries: Australia, Singapore, Malaysia</span></div>
       <div class="stat"><b data-count="50" data-suffix="%">50%</b><span>Accounting headcount saved by automation</span></div>
       <div class="stat"><b>CPA</b><span>PL-300 · Snowflake · Xero</span></div>
     </div>
@@ -409,6 +399,7 @@
       <p>From finance roles where I kept reaching for data and code, to leading analytics and AI.</p>
     </div>
     <div class="timeline">
+      <div class="tl-fill" aria-hidden="true"></div>
       <div class="role rv">
         <div class="when"><b>2026 — Now</b>Perth, WA</div>
         <div>
@@ -632,12 +623,11 @@
   <section class="wrap" id="contact">
     <div class="contact rv">
       <div class="kicker">Contact</div>
-      <h2>Let's build the next one together.</h2>
-      <p>Always happy to talk data, AI and finance, and projects where finance meets software.</p>
+      <h2>Let's work together.</h2>
+      <p>Always happy to talk data, AI and finance, and roles or projects where finance meets technology.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:simonhooi.cs@gmail.com">Email me <span class="arr">→</span></a>
         <a class="btn" href="https://www.linkedin.com/in/simon-hooi-3b8964259/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
-        <a class="btn" href="tel:+61480218240">0480 218 240</a>
       </div>
     </div>
   </section>
@@ -659,6 +649,61 @@
     bar.classList.toggle("scrolled", y > 20);
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // text reveal: wrap each word of the big headings so they can rise in one by one
+  const split = (el) => {
+    el.classList.add("split");
+    let i = 0;
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const w = document.createElement("span"); w.className = "w"; w.style.setProperty("--i", i++); w.textContent = part; frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && !n.classList.contains("rotator")) walk(n);   // the rotating word animates on its own
+    });
+    walk(el);
+  };
+  document.querySelectorAll(".hero h1, .head h2, .contact h2").forEach(split);
+
+  // scroll timeline: the line in Experience fills to 60% down the screen and lights each job it reaches
+  const tl = document.querySelector(".timeline"), fill = tl.querySelector(".tl-fill"), roles = [...tl.querySelectorAll(".role")];
+  const onTimeline = () => {
+    const r = tl.getBoundingClientRect();
+    const h = Math.max(0, Math.min(r.height, innerHeight * .6 - r.top));
+    fill.style.height = h + "px";
+    roles.forEach((el) => el.classList.toggle("lit", el.offsetTop + 48 <= h));
+  };
+  addEventListener("scroll", onTimeline, { passive: true }); addEventListener("resize", onTimeline); onTimeline();
+
+  // moving background: a slow star field that drifts and shifts with scrolling (computers only)
+  const sky = document.getElementById("sky");
+  if (getComputedStyle(sky).display !== "none") {
+    const ctx = sky.getContext("2d");
+    let w, h, stars = [];
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight; sky.width = w * dpr; sky.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: Math.min(240, Math.round(w * h / 8000)) }, () =>
+        ({ x: Math.random(), y: Math.random(), z: .2 + Math.random() * .8, p: Math.random() * 6.28 }));
+    };
+    size(); addEventListener("resize", size);
+    const draw = (t) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        const y = (((s.y * h - scrollY * .18 * s.z - t * .008 * s.z) % h) + h) % h;
+        const x = s.x * w + Math.sin(t * .00012 + s.p) * 10 * s.z;
+        ctx.globalAlpha = (.12 + .5 * s.z) * (.7 + .3 * Math.sin(t * .0016 + s.p));
+        ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.arc(x, y, .4 + s.z * 1.1, 0, 6.29); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    };
+    requestAnimationFrame(draw);
+  }
 
   // reveal on scroll
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
@@ -684,20 +729,6 @@
     const run = () => { const t0 = performance.now(); const tick = (t) => { const k = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { run(); o.disconnect(); } }).observe(el);
   });
-
-  // live status board: time a tiny request to each app (no-cors: we only learn that it answered, and how fast)
-  const ping = async (a) => {
-    const li = a.parentElement, ms = a.querySelector(".ms"), t0 = performance.now();
-    try {
-      await fetch(a.dataset.ping, { mode: "no-cors", cache: "no-store", signal: AbortSignal.timeout(8000) });
-      li.className = "up"; ms.textContent = Math.max(1, Math.round(performance.now() - t0)) + " ms";
-    } catch { li.className = "down"; ms.textContent = "offline"; }
-  };
-  const board = document.querySelector(".board");
-  if (board && getComputedStyle(board).display !== "none") {
-    const all = () => board.querySelectorAll("[data-ping]").forEach(ping);
-    all(); setInterval(() => { if (!document.hidden) all(); }, 20000);
-  }
 
   // cursor spotlight on project cards
   document.querySelectorAll(".card").forEach((c) => c.addEventListener("pointermove", (e) => {
