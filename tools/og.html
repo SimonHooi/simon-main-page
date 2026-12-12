@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Source of /og.png, the picture shown when simonhooi.com is shared (1200 x 630). Rebuild with tools/build.py. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; background: #000; color: #fff; font-family: "Inter", sans-serif; position: relative; overflow: hidden; }
+  .glow { position: absolute; inset: 0; background: radial-gradient(80% 90% at 100% 0%, rgba(255,255,255,.12), transparent 60%); }
+  .stars { position: absolute; inset: 0; background-image: radial-gradient(1.2px 1.2px at 20px 30px, rgba(255,255,255,.5), transparent 60%); background-size: 73px 61px; opacity: .45; }
+  .in { position: absolute; left: 80px; top: 80px; right: 80px; }
+  .tag { display: inline-block; font: 500 18px "JetBrains Mono", monospace; letter-spacing: .2em; text-transform: uppercase; color: #c4c4c4;
+    border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 10px 22px; }
+  h1 { font: 700 112px/1 "Space Grotesk", sans-serif; letter-spacing: -.035em; margin-top: 44px; }
+  h1 span { color: rgba(255,255,255,.4); }
+  p { font-size: 30px; color: #c4c4c4; margin-top: 34px; max-width: 900px; line-height: 1.4; }
+  .url { position: absolute; left: 80px; bottom: 64px; font: 500 22px "JetBrains Mono", monospace; letter-spacing: .08em; color: #fff; }
+  .logo { position: absolute; right: 80px; bottom: 54px; width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.2); }
+</style>
+</head>
+<body>
+  <div class="glow"></div><div class="stars"></div>
+  <div class="in">
+    <div class="tag">Perth, WA · Analytics &amp; AI Lead</div>
+    <h1>Simon Hooi.<br><span>Finance meets</span> data.</h1>
+    <p>CPA-qualified. Finance, data and AI across Australia, Singapore and Malaysia.</p>
+  </div>
+  <div class="url">simonhooi.com</div>
+  <img class="logo" src="../icons/logo.svg" alt="">
+</body>
+</html>
