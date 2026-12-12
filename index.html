@@ -187,26 +187,44 @@
   .role li b { color: #fff; font-weight: 500; }
   .more { margin-top: 10px; }
   .ups { display: block; margin-top: 12px; font: 500 10.5px var(--mono); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  /* titles held at a company: a thin line of dots, the latest one lit */
+  .path { list-style: none; display: flex; margin: -4px 0 20px; max-width: 620px; }
+  .path li { flex: 1; position: relative; padding: 18px 14px 0 0; font: 500 13px/1.35 var(--display); color: var(--muted); }
+  .path li::before { content: ""; position: absolute; left: 0; top: 2px; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg); z-index: 1; }
+  .path li:not(:last-child)::after { content: ""; position: absolute; left: 10px; right: 0; top: 6px; height: 1px; background: var(--line-2); }
+  .path li i { display: block; font: 500 9.5px var(--mono); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .path li.now { color: #fff; }
+  .path li.now::before { background: #fff; border-color: #fff; box-shadow: 0 0 10px rgba(255,255,255,.7); }
   .also { display: inline-block; margin-left: 8px; padding: 2px 10px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); }
 
-  /* the climb: each title I held at a company, as a staircase that rises when the job lights up */
-  .climb { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 22px; max-width: 640px; }
-  .step { flex: 1; height: calc(70px + var(--s) * 26px - var(--base, 0px)); display: flex; flex-direction: column; padding: 10px 12px; border: 1px solid var(--line-2);
-    border-radius: 10px 10px 3px 3px; background: linear-gradient(to top, rgba(255,255,255,.01), rgba(255,255,255,.05)); }
-  .step small { font: 500 9.5px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .step b { font: 500 13px/1.3 var(--display); color: var(--ink-2); margin-top: 4px; }
-  .step.top { border-color: rgba(255,255,255,.55); background: linear-gradient(to top, rgba(255,255,255,.03), rgba(255,255,255,.13)); box-shadow: 0 -10px 40px rgba(255,255,255,.06); }
-  .step.top b { color: #fff; }
-  @media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
-    .step { clip-path: inset(100% 0 0 0 round 10px 10px 3px 3px); transition: clip-path .8s var(--ease); transition-delay: calc(var(--s) * .18s + .1s); }
-    .role.lit .step { clip-path: inset(0 0 0 0 round 10px 10px 3px 3px); }
-  }
   .more summary { cursor: pointer; list-style: none; font: 500 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); padding: 6px 0; }
   .more summary::-webkit-details-marker { display: none; }
   .more summary::before { content: "+ "; }
   .more[open] summary::before { content: "− "; }
   .more summary:hover { color: #fff; }
   .more ul { margin-top: 8px; }
+
+  /* the map beside Experience stays on screen and lights up where each job was */
+  .exp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+  .exp-grid .role { grid-template-columns: 1fr; gap: 10px; }
+  .exp-grid .when b { display: inline; margin-right: 10px; }
+  .exp-grid .ups { display: inline; margin: 0 0 0 12px; }
+  .exp-map { position: sticky; top: 104px; margin-top: 36px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+    backdrop-filter: blur(18px) saturate(0); -webkit-backdrop-filter: blur(18px) saturate(0); }
+  .exp-map svg { display: block; width: 100%; height: auto; aspect-ratio: 320 / 270; overflow: hidden; }
+  .exp-map .land { stroke: rgba(255,255,255,.14); stroke-width: 3.2; stroke-linecap: round; fill: none; }
+  .exp-map .arc { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 1.2; }
+  .exp-map .pin circle { fill: rgba(255,255,255,.3); transition: fill .4s; }
+  .exp-map .pin text { font: 500 13px var(--mono); fill: var(--muted); transition: fill .4s; }
+  .exp-map .pin .ring { fill: none; stroke: #fff; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .exp-map .pin.on circle { fill: #fff; filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
+  .exp-map .pin.on .ring { fill: none; animation: ping 1.8s ease-out infinite; }
+  .exp-map .pin.on text { fill: #fff; }
+  .mm-cap { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); transition: opacity .3s; }
+  .mm-cap b { display: block; font: 600 20px var(--display); color: #fff; letter-spacing: -.01em; }
+  .mm-cap span { font: 400 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .mm-cap.fade { opacity: 0; }
+  @media (max-width: 1000px) { .exp-grid { grid-template-columns: 1fr; } .exp-map { display: none; } }
 
   /* ── SKILLS ── */
   .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
@@ -407,11 +425,12 @@
     .role .org { margin: 2px 0 10px; }
     .role ul li:nth-child(n+3) { display: none; }
     .ups { display: inline; margin: 0 0 0 8px; font-size: 9.5px; }
+    .path { flex-direction: column; gap: 6px; margin: 0 0 14px; }
+    .path li { padding: 0 0 0 18px; font-size: 13.5px; display: flex; gap: 10px; align-items: baseline; }
+    .path li::before { top: 5px; }
+    .path li:not(:last-child)::after { left: 4px; right: auto; top: 14px; bottom: -8px; width: 1px; height: auto; }
+    .path li i { margin: 0; min-width: 62px; }
     .also { margin: 6px 0 0; display: table; }
-    .climb { flex-direction: column-reverse; align-items: stretch; gap: 4px; margin-bottom: 14px; }
-    .step { height: auto; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 12px;
-      margin-left: calc((2 - var(--s)) * 12px); border-radius: 8px; }
-    .step b { margin: 0; }
     .role li { font-size: 14px; }
     .more { display: none; }
 
@@ -443,7 +462,7 @@
   }
 
   @media print {
-    .bar, .shot, #sky, .tl-fill, .map { display: none; }
+    .bar, .shot, #sky, .tl-fill, .map, .exp-map { display: none; }
     .split .w { opacity: 1; transform: none; filter: none; }
     body { background: #fff; color: #000; }
     .rv { opacity: 1; transform: none; }
@@ -489,11 +508,11 @@
         <path class="arc" style="--i:2" pathLength="1" d="M155 148Q189 85 258 68"/>
         <path class="arc" style="--i:3" pathLength="1" d="M258 68Q184 69 134 124"/>
         <path class="arc" style="--i:4" pathLength="1" d="M134 124Q131 256 227 348"/>
-        <g class="pin" style="--i:0"><title>Penang: School · CMYK Summit (2017 — now)</title><circle cx="134" cy="124" r="4"/><text x="122" y="128" text-anchor="end">Penang</text></g>
-        <g class="pin" style="--i:1"><title>Sabah: Universiti Malaysia Sabah</title><circle cx="228" cy="120" r="4"/><text x="240" y="136" text-anchor="start">Sabah</text></g>
-        <g class="pin" style="--i:2"><title>Singapore: Microsoft, Transactional Specialist to Global Project Architect (2013 — 2017)</title><circle cx="155" cy="148" r="4"/><text x="143" y="162" text-anchor="end">Singapore</text></g>
-        <g class="pin" style="--i:3"><title>Philippines: Microsoft assignment</title><circle cx="258" cy="68" r="4"/><text x="270" y="72" text-anchor="start">Philippines</text></g>
-        <g class="pin now" style="--i:4"><title>Perth: Knight Health · SEER, Chief Data &amp; AI Officer (2023 — now)</title><circle class="ring" cx="227" cy="348" r="6"/><circle cx="227" cy="348" r="4"/><text x="241" y="353" text-anchor="start">Perth</text></g>
+        <g class="pin" data-place="penang" style="--i:0"><title>Penang: School · CMYK Summit (2017 — now)</title><circle cx="134" cy="124" r="4"/><text x="122" y="128" text-anchor="end">Penang</text></g>
+        <g class="pin" data-place="sabah" style="--i:1"><title>Sabah: Universiti Malaysia Sabah</title><circle cx="228" cy="120" r="4"/><text x="240" y="136" text-anchor="start">Sabah</text></g>
+        <g class="pin" data-place="singapore" style="--i:2"><title>Singapore: Microsoft, Transactional Specialist to Global Project Architect (2013 — 2017)</title><circle cx="155" cy="148" r="4"/><text x="143" y="162" text-anchor="end">Singapore</text></g>
+        <g class="pin" data-place="philippines" style="--i:3"><title>Philippines: Microsoft assignment</title><circle cx="258" cy="68" r="4"/><text x="270" y="72" text-anchor="start">Philippines</text></g>
+        <g class="pin now" data-place="perth" style="--i:4"><title>Perth: Knight Health · SEER, Chief Data &amp; AI Officer (2023 — now)</title><circle class="ring" cx="227" cy="348" r="6"/><circle cx="227" cy="348" r="4"/><text x="241" y="353" text-anchor="start">Perth</text></g>
       </svg>
       <figcaption><span>Penang → Sabah → Singapore → Philippines → Perth</span><span>2006 — now</span></figcaption>
     </figure>
@@ -512,34 +531,27 @@
       <div><div class="kicker">Experience</div><h2>Where I've worked</h2></div>
       <p>At every company I started on one rung and kept climbing: from transactions and accounts to leading data and AI.</p>
     </div>
+    <div class="exp-grid">
     <div class="timeline">
       <div class="tl-fill" aria-hidden="true"></div>
-      <div class="role rv">
+      <div class="role rv" data-place="perth" data-what="SEER Financial Group · 2026 — now">
         <div class="when"><b>2026 — Now</b>Perth, WA<em class="ups">↗ Promoted in 7 months</em></div>
         <div>
           <h3>Chief Data &amp; AI Officer</h3>
           <div class="org">SEER Financial Group <span class="also">+ Partner · SEER Intelligence</span></div>
-          <div class="climb" aria-label="Titles at SEER" style="--base:26px">
-            <div class="step" style="--s:1"><small>May 2026</small><b>Data, Analytics &amp; AI Lead</b></div>
-            <div class="step top" style="--s:2"><small>Dec 2026</small><b>Chief Data &amp; AI Officer</b></div>
-            <div class="step top" style="--s:2"><small>Dec 2026 · also</small><b>Partner, SEER Intelligence</b></div>
-          </div>
+          <ol class="path" aria-label="Titles at SEER"><li><i>May 2026</i>Data, Analytics &amp; AI Lead</li><li class="now"><i>Dec 2026</i>Chief Data &amp; AI Officer</li></ol>
           <ul>
             <li>Joined to lead data, analytics and AI; promoted to <b>Chief Data and AI Officer</b> within seven months.</li>
             <li>Made a <b>Partner in SEER Intelligence</b>, SEER's data and AI arm.</li>
           </ul>
         </div>
       </div>
-      <div class="role rv">
+      <div class="role rv" data-place="perth" data-what="Knight Health · 2023 — 2026">
         <div class="when"><b>2023 — 2026</b>Perth, WA<em class="ups">↗ 3 roles in 3 years</em></div>
         <div>
           <h3>Financial Analyst</h3>
           <div class="org">Knight Health Pty Ltd</div>
-          <div class="climb" aria-label="Titles at Knight Health">
-            <div class="step" style="--s:0"><small>2023</small><b>Account Officer, part time</b></div>
-            <div class="step" style="--s:1"><small>2024</small><b>Account Officer, full time</b></div>
-            <div class="step top" style="--s:2"><small>2025</small><b>Financial Analyst</b></div>
-          </div>
+          <ol class="path" aria-label="Titles at Knight Health"><li><i>2023</i>Account Officer, part time</li><li><i>2024</i>Account Officer, full time</li><li class="now"><i>2025</i>Financial Analyst</li></ol>
           <ul>
             <li>Built the company's <b>data function</b> from scratch, with Power BI dashboards giving operational and financial insight across the organisation.</li>
             <li>Set up the <b>Snowflake</b> data platform: structured and semi-structured architecture, with data integrated from multiple systems through APIs.</li>
@@ -556,7 +568,7 @@
           </details>
         </div>
       </div>
-      <div class="role rv">
+      <div class="role rv" data-place="penang" data-what="CMYK Summit · 2017 — now">
         <div class="when"><b>2017 — Now</b>Malaysia</div>
         <div>
           <h3>Founder</h3>
@@ -575,16 +587,12 @@
           </details>
         </div>
       </div>
-      <div class="role rv">
+      <div class="role rv" data-place="singapore philippines" data-what="Microsoft · 2013 — 2017">
         <div class="when"><b>2013 — 2017</b>Singapore<em class="ups">↗ 2 promotions</em></div>
         <div>
           <h3>Global Project Architect</h3>
           <div class="org">Microsoft</div>
-          <div class="climb" aria-label="Titles at Microsoft">
-            <div class="step" style="--s:0"><small>2013</small><b>Transactional Specialist</b></div>
-            <div class="step" style="--s:1"><small>2014</small><b>Senior Transactional Specialist</b></div>
-            <div class="step top" style="--s:2"><small>2015</small><b>Global Project Architect</b></div>
-          </div>
+          <ol class="path" aria-label="Titles at Microsoft"><li><i>2013</i>Transactional Specialist</li><li><i>2014</i>Senior Transactional Specialist</li><li class="now"><i>2015</i>Global Project Architect</li></ol>
           <ul>
             <li>Designed and documented secure, scalable process solutions under Microsoft's data-privacy and security standards.</li>
             <li>Ran project timelines and resources with cross-regional operations, internal audit and global stakeholders.</li>
@@ -592,6 +600,11 @@
           </ul>
         </div>
       </div>
+    </div>
+    <aside class="exp-map" aria-hidden="true">
+      <div class="mm"></div>
+      <div class="mm-cap"><b>Perth</b><span>SEER Financial Group · 2026 — now</span></div>
+    </aside>
     </div>
   </section>
 
@@ -800,6 +813,41 @@
   };
   addEventListener("scroll", onTimeline, { passive: true }); addEventListener("resize", onTimeline); onTimeline();
 
+  // the map beside Experience: a copy of the hero map that lights up the place of the job in the middle of the screen
+  const aside = document.querySelector(".exp-map");
+  if (getComputedStyle(aside).display !== "none") {
+    const svg = document.querySelector(".hero .map svg").cloneNode(true), NS = "http://www.w3.org/2000/svg";
+    aside.querySelector(".mm").append(svg);
+    const pins = [...svg.querySelectorAll(".pin")];
+    pins.forEach((p) => {
+      p.classList.remove("now"); p.querySelector("title")?.remove();
+      if (!p.querySelector(".ring")) { const dot = p.querySelector("circle"), r = document.createElementNS(NS, "circle");
+        r.setAttribute("class", "ring"); r.setAttribute("cx", dot.getAttribute("cx")); r.setAttribute("cy", dot.getAttribute("cy")); r.setAttribute("r", 6); p.prepend(r); }
+    });
+    const cap = aside.querySelector(".mm-cap"), name = { perth: "Perth", penang: "Penang", singapore: "Singapore", philippines: "Philippines" };
+    let cur = null;
+    const VW = 320, VH = 270, at = { x: 70, y: 150 }, to = { x: 70, y: 150 };
+    const pan = () => {
+      at.x += (to.x - at.x) * .06; at.y += (to.y - at.y) * .06;
+      svg.setAttribute("viewBox", `${at.x.toFixed(1)} ${at.y.toFixed(1)} ${VW} ${VH}`);
+      requestAnimationFrame(pan);
+    };
+    requestAnimationFrame(pan);
+    const follow = () => {
+      const job = roles.filter((el) => el.getBoundingClientRect().top < innerHeight * .5).pop() || roles[0];
+      if (job === cur) return; cur = job;
+      const places = job.dataset.place.split(" ");
+      pins.forEach((p) => p.classList.toggle("on", places.includes(p.dataset.place)));
+      // pan the zoomed-in map so the lit places sit in the middle
+      const dots = pins.filter((p) => places.includes(p.dataset.place)).map((p) => p.querySelector("circle:last-of-type"));
+      to.x = Math.min(504 - VW, Math.max(0, dots.reduce((t, d) => t + +d.getAttribute("cx"), 0) / dots.length - VW / 2));
+      to.y = Math.min(420 - VH, Math.max(0, dots.reduce((t, d) => t + +d.getAttribute("cy"), 0) / dots.length - VH / 2));
+      cap.classList.add("fade");
+      setTimeout(() => { cap.innerHTML = `<b>${places.map((k) => name[k]).join(" · ")}</b><span>${job.dataset.what}</span>`; cap.classList.remove("fade"); }, 250);
+    };
+    addEventListener("scroll", follow, { passive: true }); follow();
+  }
+
   // moving background: a slow star field that drifts and shifts with scrolling (computers only).
   // Stars move out of the cursor's way and drift back.
   const sky = document.getElementById("sky");
@@ -860,9 +908,9 @@
     const end = () => { if (dragX !== null) { dragX = null; ring.classList.remove("drag"); target = Math.round(target); } };
     ring.addEventListener("pointerup", end); ring.addEventListener("pointercancel", end);
     box.addEventListener("pointerenter", () => paused = true); box.addEventListener("pointerleave", () => paused = false);
-    setInterval(() => { if (!paused && !document.hidden && dragX === null) go(1); }, 4200);
+    setInterval(() => { if (!paused && !document.hidden && dragX === null) go(1); }, 5000);
     const spin = () => {
-      pos += (target - pos) * .08;
+      pos = dragX !== null ? target : pos + (target - pos) * .035;   // glide slowly to the next photo; follow the finger exactly while dragging
       items.forEach((el, i) => {
         const k = offset(i), a = Math.abs(k);
         const o = a <= 2 ? 1 - a * .17 : Math.max(0, 3 - a) * .66;
