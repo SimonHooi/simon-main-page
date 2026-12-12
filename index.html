@@ -248,16 +248,19 @@
   @media (prefers-reduced-motion: reduce) { .logos .row { animation: none; flex-wrap: wrap; width: auto; padding: 0 32px; } .logos .dup { display: none; } .logos { -webkit-mask-image: none; mask-image: none; } }
   @media (max-width: 640px) { .logos { margin: 0 -16px 22px; gap: 8px; } .logos .row, .logos .dup { gap: 8px; } @keyframes slide { to { transform: translateX(calc(-50% - 4px)); } }
     .lg { font-size: 13px; padding: 9px 16px 9px 12px; gap: 9px; } .lg svg, .lg img { width: 18px; height: 18px; } }
-  .creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
-  .cred { display: flex; gap: 14px; align-items: center; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+  .sub { display: flex; align-items: center; gap: 16px; margin: 56px 0 18px; font: 500 11px var(--mono); letter-spacing: .25em; text-transform: uppercase; color: var(--ink-2); }
+  .sub::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .creds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  @media (max-width: 1000px) { .creds { grid-template-columns: repeat(3, 1fr); } }
+  .cred { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
     backdrop-filter: blur(18px) saturate(0); -webkit-backdrop-filter: blur(18px) saturate(0); }
   .cred .seal { width: 44px; height: 44px; flex: none; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line-2); background: rgba(255,255,255,.04); }
   .cred .seal img, .cred .seal svg { width: 28px; height: 28px; object-fit: contain; fill: var(--c); }
   .cred .seal.wide { width: 64px; padding: 0; overflow: hidden; border: 0; background: #fff; }
   .cred .seal.wide img { width: 100%; height: 100%; }
-  .cred b { display: block; font: 500 14px/1.3 var(--display); color: #fff; }
-  .cred span { font: 400 11px var(--mono); color: var(--muted); letter-spacing: .04em; }
-  .edu { margin-top: 28px; border-top: 1px solid var(--line); }
+  .cred b { display: block; font: 500 15px/1.3 var(--display); color: #fff; }
+  .cred div span { display: block; margin-top: 6px; font: 400 11px var(--mono); color: var(--muted); letter-spacing: .04em; }
+  .edu { }
   .edu-row { display: grid; grid-template-columns: minmax(220px, 1fr) 2fr; gap: 6px 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .edu-row b { font: 500 15px var(--display); color: #fff; }
   .edu-row span { font-size: 14px; color: var(--ink-2); }
@@ -440,8 +443,9 @@
     .skill:hover { background: none; }
     .skill h4 { margin-bottom: 4px; }
     .skill p { font-size: 13.5px; color: var(--muted); }
-    .creds { grid-template-columns: 1fr; gap: 0; margin-top: 16px; }
-    .cred { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 12px 0; }
+    .creds { grid-template-columns: 1fr; gap: 0; }
+    .sub { margin: 36px 0 8px; }
+    .cred { flex-direction: row; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 12px 0; }
     .cred .seal { width: 38px; height: 38px; } .cred .seal.wide { width: 56px; }
     .edu-row { padding: 12px 0; }
 
@@ -625,6 +629,7 @@
       <div class="skill"><h4>Software development</h4><p>Python, SQL, JavaScript, HTML, CSS, FastAPI · REST APIs, Postman, AWS API Gateway, Azure API Management</p></div>
       <div class="skill"><h4>AI &amp; automation</h4><p>Claude API, LLM app development · n8n, Make, Zapier, Power Automate, Power Apps</p></div>
     </div>
+    <h3 class="sub rv">Certifications</h3>
     <div class="creds rv">
       <div class="cred"><span class="seal wide"><img src="logos/cpa-australia.svg" alt="CPA Australia"></span><div><b>Certified Practising Accountant</b><span>CPA Australia · 2026</span></div></div>
       <div class="cred"><span class="seal"><img src="logos/powerbi.svg" alt="Power BI"></span><div><b>Power BI Data Analyst Associate</b><span>Microsoft · 2025</span></div></div>
@@ -632,6 +637,7 @@
       <div class="cred"><span class="seal"><svg style="--c:#3776AB" aria-label="Python"><use href="#lg-python"/></svg></span><div><b>Python API &amp; AI Development</b><span>Mimo · 2025</span></div></div>
       <div class="cred"><span class="seal"><svg style="--c:#13B5EA" aria-label="Xero"><use href="#lg-xero"/></svg></span><div><b>Advisory Certificate</b><span>Xero</span></div></div>
     </div>
+    <h3 class="sub rv">Education</h3>
     <div class="edu rv">
       <div class="edu-row"><b>CPA Program</b><span>CPA Australia · Accounting &amp; Finance: Ethics and Governance, Strategic Management Accounting</span></div>
       <div class="edu-row"><b>BSc (Hons) Mathematics &amp; Economics</b><span>Universiti Malaysia Sabah · Thesis: Coefficient Inequalities for Analytic Functions</span></div>
